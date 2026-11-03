@@ -1,6 +1,6 @@
 # Credit estimation rubric
 
-Rubric version: **2026.09-v1**. Source: the "Copilot Studio & Agent Builder – What consumes Copilot Credits?" explainer (Microsoft Learn and Microsoft Licensing news, August 2026).
+Rubric version: **2026.11-v2**. Source: the "Copilot Studio & Agent Builder – What consumes Copilot Credits?" explainer (Microsoft Learn and Microsoft Licensing news, August 2026).
 
 Estimates are **indicative planning bands, not quotes**. Always say so, and point to the Microsoft Copilot Studio Licensing Guide for current terms.
 

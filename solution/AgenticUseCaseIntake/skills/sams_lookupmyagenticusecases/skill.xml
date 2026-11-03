@@ -24,6 +24,7 @@ Finds and explains the user's own agentic use case submissions with the Datavers
    ```sql
    SELECT sams_usecaseid, sams_usecasenumber, sams_name, sams_status, sams_recommendedtool, sams_alternativetool,
           sams_finaltool, sams_creditband, sams_estimatedmonthlycredits, sams_rationale, sams_infoneeded,
+          sams_estimatedannualvalue, sams_validatedannualvalue, sams_valuedrivers,
           sams_reviewernotes, sams_decisiondate, createdon
    FROM sams_usecase
    WHERE sams_usecasenumber = '&lt;AUC-xxxxx&gt;' AND sams_submitteremail = '&lt;email&gt;'
@@ -47,6 +48,7 @@ Finds and explains the user's own agentic use case submissions with the Datavers
      | Live | In use |
      | Declined | Not going ahead; show the reviewer notes if present |
    - If `sams_finaltool` is set and differs from the recommended tool, say the reviewers chose a different tool.
+   - Value: show the estimated annual value. If `sams_validatedannualvalue` is set, say the CoE validated it at that amount.
    - Present a list as a short table: ID · title · status · tool · credit band.
 
 ## Output

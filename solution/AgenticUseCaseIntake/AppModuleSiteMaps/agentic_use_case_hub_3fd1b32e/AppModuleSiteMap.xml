@@ -59,6 +59,11 @@
             <Title LCID="1033" Title="By Priority" />
           </Titles>
         </SubArea>
+        <SubArea Id="sams_sa_value" Url="/main.aspx?pagetype=entitylist&amp;etn=sams_usecase&amp;viewid=%7b8e23feff-ed1d-572b-8211-0b29dcb2d58b%7d&amp;viewtype=1039">
+          <Titles>
+            <Title LCID="1033" Title="Highest Value" />
+          </Titles>
+        </SubArea>
       </Group>
       <Group Id="sams_grp_reference" IsProfile="false">
         <Titles>

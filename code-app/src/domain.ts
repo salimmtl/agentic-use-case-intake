@@ -139,6 +139,25 @@ export const YesNoUnknown = {
   NotSure: 726410002,
 } as const;
 
+export const ValueDriver = {
+  TimeSaved: 726410000,
+  CostReduction: 726410001,
+  RevenueGrowth: 726410002,
+  RiskCompliance: 726410003,
+  CustomerExperience: 726410004,
+  EmployeeExperience: 726410005,
+} as const;
+
+// Annual ranges in the environment's base currency (choice sams_annualvalueband).
+export const AnnualValueBand = {
+  Under10K: 726410000,
+  From10KTo50K: 726410001,
+  From50KTo250K: 726410002,
+  From250KTo1M: 726410003,
+  Over1M: 726410004,
+  NotSure: 726410005,
+} as const;
+
 export const STATUS_LABELS: Record<number, string> = {
   [Status.Draft]: 'Draft',
   [Status.Submitted]: 'Submitted',
@@ -272,6 +291,24 @@ export const YES_NO_UNKNOWN_LABELS: Record<number, string> = {
   [YesNoUnknown.NotSure]: 'Not sure',
 };
 
+export const VALUE_DRIVER_LABELS: Record<number, string> = {
+  [ValueDriver.TimeSaved]: 'Time saved',
+  [ValueDriver.CostReduction]: 'Cost reduction',
+  [ValueDriver.RevenueGrowth]: 'Revenue growth',
+  [ValueDriver.RiskCompliance]: 'Risk / compliance',
+  [ValueDriver.CustomerExperience]: 'Customer experience',
+  [ValueDriver.EmployeeExperience]: 'Employee experience',
+};
+
+export const ANNUAL_VALUE_BAND_LABELS: Record<number, string> = {
+  [AnnualValueBand.Under10K]: 'Under 10,000',
+  [AnnualValueBand.From10KTo50K]: '10,000 to 50,000',
+  [AnnualValueBand.From50KTo250K]: '50,000 to 250,000',
+  [AnnualValueBand.From250KTo1M]: '250,000 to 1 million',
+  [AnnualValueBand.Over1M]: 'Over 1 million',
+  [AnnualValueBand.NotSure]: 'Not sure',
+};
+
 export const STATUS_ORDER: StatusValue[] = [
   Status.Submitted,
   Status.InReview,
@@ -287,41 +324,49 @@ export const TOOL_OPTIONS = Object.values(AgenticTool);
 export const STATUS_OPTIONS = STATUS_ORDER;
 export const CREDIT_OPTIONS = Object.values(CreditBand);
 export const AUDIENCE_OPTIONS = Object.values(Audience);
+export const VALUE_DRIVER_OPTIONS = Object.values(ValueDriver);
 
-export const MS_COLORS = {
-  red: '#F25022',
-  green: '#7FBA00',
-  blue: '#00A4EF',
-  yellow: '#FFB900',
-  grey: '#737373',
+// Muted business palette for data (status, bands, tools). The four Microsoft logo colours are kept
+// for the logo only, never for data.
+export const DATA_COLORS = {
+  blue: '#0F6CBD',
+  navy: '#1B3A5C',
+  teal: '#03787C',
+  green: '#107C10',
+  darkGreen: '#0B5A08',
+  amber: '#B7791F',
+  orange: '#C4501A',
+  red: '#B10E1C',
+  purple: '#6B4FA0',
+  grey: '#8A8886',
 } as const;
 
 export const STATUS_COLORS: Record<number, string> = {
-  [Status.Draft]: MS_COLORS.grey,
-  [Status.Submitted]: MS_COLORS.blue,
-  [Status.InReview]: MS_COLORS.red,
-  [Status.NeedsInfo]: MS_COLORS.yellow,
-  [Status.Approved]: MS_COLORS.green,
-  [Status.InBuild]: MS_COLORS.blue,
-  [Status.Live]: MS_COLORS.green,
-  [Status.Declined]: MS_COLORS.red,
+  [Status.Draft]: DATA_COLORS.grey,
+  [Status.Submitted]: DATA_COLORS.blue,
+  [Status.InReview]: DATA_COLORS.purple,
+  [Status.NeedsInfo]: DATA_COLORS.amber,
+  [Status.Approved]: DATA_COLORS.green,
+  [Status.InBuild]: DATA_COLORS.teal,
+  [Status.Live]: DATA_COLORS.darkGreen,
+  [Status.Declined]: DATA_COLORS.red,
 };
 
 export const CREDIT_COLORS: Record<number, string> = {
-  [CreditBand.Included]: MS_COLORS.grey,
-  [CreditBand.Low]: MS_COLORS.green,
-  [CreditBand.Medium]: MS_COLORS.yellow,
-  [CreditBand.High]: MS_COLORS.red,
+  [CreditBand.Included]: DATA_COLORS.grey,
+  [CreditBand.Low]: DATA_COLORS.green,
+  [CreditBand.Medium]: DATA_COLORS.amber,
+  [CreditBand.High]: DATA_COLORS.red,
 };
 
 export const TOOL_COLORS: Record<number, string> = {
-  [AgenticTool.Microsoft365Copilot]: MS_COLORS.blue,
-  [AgenticTool.CopilotCowork]: MS_COLORS.green,
-  [AgenticTool.AgentBuilder]: MS_COLORS.yellow,
-  [AgenticTool.CopilotStudioStandard]: MS_COLORS.red,
-  [AgenticTool.CopilotStudioGitHub]: MS_COLORS.blue,
-  [AgenticTool.MicrosoftFoundry]: MS_COLORS.green,
-  [AgenticTool.PowerAutomate]: MS_COLORS.grey,
+  [AgenticTool.Microsoft365Copilot]: DATA_COLORS.blue,
+  [AgenticTool.CopilotCowork]: DATA_COLORS.purple,
+  [AgenticTool.AgentBuilder]: DATA_COLORS.teal,
+  [AgenticTool.CopilotStudioStandard]: DATA_COLORS.navy,
+  [AgenticTool.CopilotStudioGitHub]: DATA_COLORS.orange,
+  [AgenticTool.MicrosoftFoundry]: DATA_COLORS.darkGreen,
+  [AgenticTool.PowerAutomate]: DATA_COLORS.grey,
 };
 
 export const DEFAULT_TOOL_GUIDE_URL =
@@ -373,6 +418,21 @@ export interface UseCaseRecord {
   valueScore: number | null;
   feasibilityScore: number | null;
   priorityScore: number | null;
+  valueDrivers: number[];
+  costSavingsBand: number | null;
+  revenueImpactBand: number | null;
+  /** Agent's estimate, in the record's transaction currency. */
+  estimatedAnnualValue: number | null;
+  estimatedAnnualValueBase: number | null;
+  /** Set by CoE reviewers, in the record's transaction currency. */
+  validatedAnnualValue: number | null;
+  validatedAnnualValueBase: number | null;
+  valueConfidence: number | null;
+  valueNotes: string | null;
+  /** ISO 4217 code of the record's transaction currency, when it can be resolved. */
+  currencyCode: string | null;
+  currencyName: string | null;
+  exchangeRate: number | null;
   rubricVersion: string | null;
   status: number | null;
   reviewedBy: string | null;
@@ -400,12 +460,65 @@ function numeric(value: unknown): number | null {
   return typeof value === 'number' ? value : null;
 }
 
-export function parseMultiChoice(value: string | undefined): number[] {
-  if (!value) return [];
+export function parseMultiChoice(value: unknown): number[] {
+  if (typeof value === 'number') return [value];
+  if (typeof value !== 'string' || !value) return [];
   return value
     .split(',')
     .map((part) => Number(part.trim()))
-    .filter((part) => Number.isFinite(part));
+    .filter((part) => Number.isFinite(part) && part >= 0);
+}
+
+const FORMATTED_VALUE = '@OData.Community.Display.V1.FormattedValue';
+
+function formattedValue(row: Sams_usecases, column: string): string | null {
+  const value = (row as unknown as Record<string, unknown>)[`${column}${FORMATTED_VALUE}`];
+  return typeof value === 'string' ? text(value) : null;
+}
+
+const currencyCodes = new Map<string, string | null>();
+
+/** Resolves an ISO 4217 code from a Dataverse currency name such as "Canadian Dollar". */
+export function currencyCodeFromName(name: string | null): string | null {
+  const key = name?.trim().toLowerCase();
+  if (!key) return null;
+  if (currencyCodes.has(key)) return currencyCodes.get(key) ?? null;
+  let code: string | null = /^[a-z]{3}$/.test(key) ? key.toUpperCase() : null;
+  if (!code) {
+    try {
+      const names = new Intl.DisplayNames(['en'], { type: 'currency' });
+      code = Intl.supportedValuesOf('currency').find((iso) => names.of(iso)?.toLowerCase() === key) ?? null;
+    } catch {
+      code = null;
+    }
+  }
+  currencyCodes.set(key, code);
+  return code;
+}
+
+function toBase(value: number | null, base: number | null, exchangeRate: number | null): number | null {
+  if (base !== null) return base;
+  return value !== null && exchangeRate ? value / exchangeRate : null;
+}
+
+/** Validated value when the CoE has set one, otherwise the agent's estimate (transaction currency). */
+export function annualValue(record: UseCaseRecord): number | null {
+  return record.validatedAnnualValue ?? record.estimatedAnnualValue;
+}
+
+/** Same as annualValue but in the environment's base currency, for portfolio sums and sorting. */
+export function annualValueBase(record: UseCaseRecord): number | null {
+  return record.validatedAnnualValue !== null
+    ? record.validatedAnnualValueBase
+    : record.estimatedAnnualValueBase;
+}
+
+/**
+ * Base currency code, inferred from a record whose exchange rate is 1 (transaction currency equals
+ * the base currency). Returns null when it cannot be inferred.
+ */
+export function baseCurrencyCode(records: UseCaseRecord[]): string | null {
+  return records.find((record) => record.exchangeRate === 1 && record.currencyCode)?.currencyCode ?? null;
 }
 
 export function labelFor(
@@ -432,6 +545,11 @@ export function toTargetSystem(row: Sams_usecasesystems): TargetSystem {
 }
 
 export function toUseCase(row: Sams_usecases, systems: TargetSystem[]): UseCaseRecord {
+  const exchangeRate = numeric(row.exchangerate);
+  const estimatedAnnualValue = numeric(row.sams_estimatedannualvalue);
+  const validatedAnnualValue = numeric(row.sams_validatedannualvalue);
+  const currencyName =
+    text(row.transactioncurrencyidname) ?? formattedValue(row, '_transactioncurrencyid_value');
   return {
     raw: row,
     id: row.sams_usecaseid,
@@ -467,6 +585,26 @@ export function toUseCase(row: Sams_usecases, systems: TargetSystem[]): UseCaseR
     valueScore: numeric(row.sams_valuescore),
     feasibilityScore: numeric(row.sams_feasibilityscore),
     priorityScore: numeric(row.sams_priorityscore),
+    valueDrivers: parseMultiChoice(row.sams_valuedrivers),
+    costSavingsBand: numeric(row.sams_costsavingsband),
+    revenueImpactBand: numeric(row.sams_revenueimpactband),
+    estimatedAnnualValue,
+    estimatedAnnualValueBase: toBase(
+      estimatedAnnualValue,
+      numeric(row.sams_estimatedannualvalue_base),
+      exchangeRate,
+    ),
+    validatedAnnualValue,
+    validatedAnnualValueBase: toBase(
+      validatedAnnualValue,
+      numeric(row.sams_validatedannualvalue_base),
+      exchangeRate,
+    ),
+    valueConfidence: numeric(row.sams_valueconfidence),
+    valueNotes: text(row.sams_valuenotes),
+    currencyCode: currencyCodeFromName(currencyName),
+    currencyName,
+    exchangeRate,
     rubricVersion: text(row.sams_rubricversion),
     status: numeric(row.sams_status),
     reviewedBy: text(row.sams_reviewedby),

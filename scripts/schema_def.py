@@ -44,12 +44,19 @@ CHOICES = {
         "Custom API or database", "Website or portal", "Other")),
     "sams_systemaccess": ("System Access", opts("Read", "Write", "Read and write", "Not sure")),
     "sams_yesnounknown": ("Yes No Unknown", opts("Yes", "No", "Not sure")),
+    "sams_valuedriver": ("Value Driver", opts(
+        "Time saved", "Cost reduction", "Revenue growth", "Risk / compliance",
+        "Customer experience", "Employee experience")),
+    # Currency-neutral annual ranges in the environment's base currency
+    "sams_annualvalueband": ("Annual Value Range", opts(
+        "Under 10,000", "10,000 to 50,000", "50,000 to 250,000", "250,000 to 1 million", "Over 1 million",
+        "Not sure")),
 }
 
 STATUS_SUBMITTED = V + 1
 
 # Column spec: (schema_suffix, display, type, extra)
-# types: string, email, memo, int, bool, date, choice, multichoice, autonumber
+# types: string, email, memo, int, money, bool, date, choice, multichoice, autonumber
 USECASE = {
     "schema": "sams_UseCase",
     "display": "Agentic Use Case",
@@ -78,6 +85,14 @@ USECASE = {
         ("CopilotLicence", "Users Have M365 Copilot", "choice", {"set": "sams_copilotlicence"}),
         ("Sensitivity", "Data Sensitivity", "choice", {"set": "sams_sensitivity"}),
         ("Urgency", "Urgency", "choice", {"set": "sams_urgency"}),
+        # Value (submitter's rough estimate, agent-calculated total, reviewer-validated total)
+        ("ValueDrivers", "Value Drivers", "multichoice", {"set": "sams_valuedriver"}),
+        ("CostSavingsBand", "Annual Cost Savings (range)", "choice", {"set": "sams_annualvalueband"}),
+        ("RevenueImpactBand", "Annual Revenue Impact (range)", "choice", {"set": "sams_annualvalueband"}),
+        ("EstimatedAnnualValue", "Estimated Annual Value", "money", {"min": 0, "max": 100000000000}),
+        ("ValueConfidence", "Value Confidence", "choice", {"set": "sams_level"}),
+        ("ValueNotes", "Value Notes", "memo", {"max": 4000}),
+        ("ValidatedAnnualValue", "Validated Annual Value", "money", {"min": 0, "max": 100000000000}),
         # Assessment
         ("RecommendedTool", "Recommended Tool", "choice", {"set": "sams_agentictool"}),
         ("AlternativeTool", "Alternative Tool", "choice", {"set": "sams_agentictool"}),

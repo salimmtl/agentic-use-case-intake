@@ -1,11 +1,13 @@
 import { useState } from 'react';
 import { saveReview } from '../dataverse';
 import {
+  ANNUAL_VALUE_BAND_LABELS,
   AUDIENCE_LABELS,
   CAPABILITY_LABELS,
   CHANNEL_LABELS,
   CREDIT_COLORS,
   CREDIT_LABELS,
+  DATA_COLORS,
   DATA_SOURCE_LABELS,
   FREQUENCY_LABELS,
   LEVEL_LABELS,
@@ -20,6 +22,7 @@ import {
   TOOL_OPTIONS,
   URGENCY_LABELS,
   USERS_BAND_LABELS,
+  VALUE_DRIVER_LABELS,
   YES_NO_UNKNOWN_LABELS,
   Status,
   labelFor,
@@ -28,7 +31,10 @@ import {
   type UseCaseRecord,
 } from '../domain';
 import { CreditPill, Empty, Fact, Info, StatusPill, Tags, ToolBadge } from './Shared';
-import { creditWidth, formatDate, formatNumber } from './viewUtils';
+import { creditWidth, formatDate, formatMoney, formatMoneyFull, formatNumber } from './viewUtils';
+
+// Matches the column's maximum in Dataverse (scripts/schema_def.py).
+const MAX_ANNUAL_VALUE = 100_000_000_000;
 
 function Recommendation({ record, config }: { record: UseCaseRecord; config: AppConfig }) {
   return (
@@ -46,7 +52,7 @@ function Recommendation({ record, config }: { record: UseCaseRecord; config: App
           <b
             style={{
               width: creditWidth(record.creditBand),
-              background: record.creditBand === null ? '#737373' : CREDIT_COLORS[record.creditBand],
+              background: record.creditBand === null ? DATA_COLORS.grey : CREDIT_COLORS[record.creditBand],
             }}
           />
         </i>
@@ -70,6 +76,59 @@ function Recommendation({ record, config }: { record: UseCaseRecord; config: App
           Credits guide
         </a>
       </div>
+    </section>
+  );
+}
+
+function ValuePanel({ record }: { record: UseCaseRecord }) {
+  const currency = record.currencyCode;
+  const validated = record.validatedAnnualValue !== null;
+  const hasAmount = record.estimatedAnnualValue !== null || validated;
+  return (
+    <section className="panel valuePanel">
+      <div className="head">
+        <h3>Value</h3>
+        {hasAmount && !currency ? <span className="muted valueNote">Amounts in base currency</span> : null}
+      </div>
+      <div className="valueFigures">
+        <div className={validated ? 'valueFigure' : 'valueFigure valueFigure--primary'}>
+          <span>Estimated annual value</span>
+          <strong title={formatMoneyFull(record.estimatedAnnualValue, currency)}>
+            {formatMoney(record.estimatedAnnualValue, currency)}
+          </strong>
+          <small>
+            {record.estimatedAnnualValue === null ? 'Not estimated yet' : 'Intake agent estimate'}
+          </small>
+        </div>
+        {validated ? (
+          <div className="valueFigure valueFigure--primary">
+            <span>Validated by CoE</span>
+            <strong title={formatMoneyFull(record.validatedAnnualValue, currency)}>
+              {formatMoney(record.validatedAnnualValue, currency)}
+            </strong>
+            <small>Used in portfolio totals</small>
+          </div>
+        ) : null}
+      </div>
+      <Tags title="Value drivers" tags={labelsFor(VALUE_DRIVER_LABELS, record.valueDrivers)} />
+      <div className="facts">
+        <Fact label="Hours saved / month" value={formatNumber(record.hoursSavedPerMonth)} />
+        <Fact
+          label="Hours saved / year"
+          value={formatNumber(record.hoursSavedPerMonth === null ? null : record.hoursSavedPerMonth * 12)}
+        />
+        <Fact
+          label="Annual cost savings (range)"
+          value={labelFor(ANNUAL_VALUE_BAND_LABELS, record.costSavingsBand)}
+        />
+        <Fact
+          label="Annual revenue impact (range)"
+          value={labelFor(ANNUAL_VALUE_BAND_LABELS, record.revenueImpactBand)}
+        />
+        <Fact label="Value confidence" value={labelFor(LEVEL_LABELS, record.valueConfidence)} />
+        <Fact label="Value score" value={record.valueScore === null ? '—' : `${record.valueScore} / 5`} />
+      </div>
+      <Info label="Value notes" value={record.valueNotes} />
     </section>
   );
 }
@@ -113,14 +172,37 @@ function Review({
   );
   const [notes, setNotes] = useState(record.reviewerNotes ?? '');
   const [info, setInfo] = useState(record.infoNeeded ?? '');
+  const [validatedValue, setValidatedValue] = useState(
+    record.validatedAnnualValue === null ? '' : String(record.validatedAnnualValue),
+  );
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState<string | null>(null);
 
   async function submit() {
+    const trimmed = validatedValue.trim();
+    const validatedAnnualValue = trimmed === '' ? null : Number(trimmed);
+    if (
+      validatedAnnualValue !== null &&
+      (!Number.isFinite(validatedAnnualValue) || validatedAnnualValue < 0)
+    ) {
+      setMessage('Validated annual value must be 0 or more, or empty to clear it.');
+      return;
+    }
+    if (validatedAnnualValue !== null && validatedAnnualValue > MAX_ANNUAL_VALUE) {
+      setMessage(`Validated annual value cannot exceed ${MAX_ANNUAL_VALUE.toLocaleString()}.`);
+      return;
+    }
     setBusy(true);
     setMessage(null);
     try {
-      await saveReview(record, { status, finalTool, reviewerNotes: notes, infoNeeded: info, reviewerEmail });
+      await saveReview(record, {
+        status,
+        finalTool,
+        reviewerNotes: notes,
+        infoNeeded: info,
+        validatedAnnualValue,
+        reviewerEmail,
+      });
       await saved();
       setMessage('Saved review changes.');
     } catch (error) {
@@ -154,7 +236,26 @@ function Review({
             ))}
           </select>
         </label>
+        <label>
+          <span>Validated annual value{record.currencyCode ? ` (${record.currencyCode})` : ''}</span>
+          <input
+            type="number"
+            min={0}
+            step="any"
+            inputMode="decimal"
+            value={validatedValue}
+            onChange={(event) => setValidatedValue(event.target.value)}
+            placeholder={
+              record.estimatedAnnualValue === null
+                ? 'Not validated'
+                : `Estimate: ${formatNumber(record.estimatedAnnualValue)}`
+            }
+          />
+        </label>
       </div>
+      <p className="muted fieldHint">
+        A validated value replaces the agent estimate in portfolio totals. Leave it empty to clear it.
+      </p>
       <label>
         <span>Reviewer notes</span>
         <textarea rows={4} value={notes} onChange={(event) => setNotes(event.target.value)} />
@@ -197,7 +298,7 @@ export function Detail({
       </button>
       <section className="panel detailHero">
         <div>
-          <p className="eyebrow">{record.number ?? 'Use case'}</p>
+          <p className="detailHero__id">{record.number ?? 'Use case'}</p>
           <h2>{record.title}</h2>
           <p className="muted">
             Submitted by {record.submitterEmail || 'unknown'} · {formatDate(record.createdOn)}
@@ -235,13 +336,13 @@ export function Detail({
               label="Document heavy"
               value={record.documentHeavy === null ? 'Not set' : record.documentHeavy ? 'Yes' : 'No'}
             />
-            <Fact label="Hours saved / month" value={formatNumber(record.hoursSavedPerMonth)} />
           </div>
           <Tags title="Data sources" tags={labelsFor(DATA_SOURCE_LABELS, record.dataSources)} />
           <Tags title="Capabilities" tags={labelsFor(CAPABILITY_LABELS, record.capabilities)} />
         </section>
 
         <Recommendation record={record} config={config} />
+        <ValuePanel record={record} />
         <Systems record={record} />
         {!canReview && record.infoNeeded ? (
           <section className="panel warning">

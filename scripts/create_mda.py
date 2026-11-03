@@ -35,6 +35,7 @@ CLASSID = {
     "email": "{ADA2203E-B4CD-49be-9DDF-234642B43B52}",
     "memo": "{E0DECE4B-6FC8-4a8f-A065-082708572369}",
     "int": "{C6D124CA-7EDA-4a60-AEA9-7FB8D318B68F}",
+    "money": "{533B9108-5A8B-42cb-BD37-52D1B8E7C741}",
     "bool": "{67FAC785-CD58-4f9f-ABB3-4B7DDC6ED5ED}",
     "date": "{5B773807-9FB2-42db-97C3-7A91EFF8ADFF}",
     "choice": "{3EF39988-22BB-4f0b-BBBE-64B5A3748AEE}",
@@ -152,7 +153,7 @@ def build_usecase_form(system_view_id):
         tab("Idea", [
             section("Summary", UC, ["sams_name", "sams_usecasenumber", "sams_submitteremail", "sams_urgency"]),
             section("The idea", UC, ["sams_problemstatement", "sams_desiredoutcome", "sams_currentprocess",
-                                     "sams_examplerequest", "sams_hourssavedpermonth"], columns=1),
+                                     "sams_examplerequest"], columns=1),
         ]),
         tab("Profile", [
             section("Who and how often", UC, ["sams_audience", "sams_usersband", "sams_usagefrequency",
@@ -166,8 +167,14 @@ def build_usecase_form(system_view_id):
             section("Rationale", UC, ["sams_rationale", "sams_assumptions"], columns=1),
             section("Credit estimate", UC, ["sams_creditband", "sams_estimatedmonthlycredits"]),
             section("Credit drivers", UC, ["sams_creditdrivers"], columns=1, show_label=False),
-            section("Scores", UC, ["sams_valuescore", "sams_feasibilityscore", "sams_priorityscore",
-                                   "sams_rubricversion"]),
+            section("Scores", UC, ["sams_feasibilityscore", "sams_priorityscore", "sams_rubricversion"]),
+        ]),
+        tab("Value", [
+            section("Value estimate", UC, ["sams_estimatedannualvalue", "sams_validatedannualvalue", "sams_valuescore",
+                                           "sams_valueconfidence"]),
+            section("What the submitter told us", UC, ["sams_valuedrivers", "sams_hourssavedpermonth",
+                                                       "sams_costsavingsband", "sams_revenueimpactband"]),
+            section("Value notes", UC, ["sams_valuenotes"], columns=1, show_label=False),
         ]),
         tab("Review", [
             section("Decision", UC, ["sams_status", "sams_finaltool", "sams_reviewedby", "sams_decisiondate"]),
@@ -181,7 +188,8 @@ def build_usecase_form(system_view_id):
             raw_section("Timeline", timeline),
         ], expanded=False),
     ]
-    hdr = header(UC, ["sams_status", "sams_recommendedtool", "sams_creditband", "sams_submitteremail"])
+    hdr = header(UC, ["sams_status", "sams_recommendedtool", "sams_estimatedannualvalue", "sams_creditband",
+                      "sams_submitteremail"])
     form_id = main_form_id(UC)
     ok(*call("PATCH", f"systemforms({form_id})", {"name": "Agentic Use Case", "formxml": form_xml(tabs, hdr)})[:2], "main form sams_usecase")
     return form_id
@@ -197,7 +205,8 @@ def build_system_form():
 
 # ---------------------------------------------------------------- views
 UC_COLS = [("sams_usecasenumber", 110), ("sams_name", 260), ("sams_status", 110), ("sams_recommendedtool", 220),
-           ("sams_creditband", 110), ("sams_audience", 140), ("sams_usersband", 120), ("sams_priorityscore", 90),
+           ("sams_creditband", 110), ("sams_estimatedannualvalue", 130), ("sams_audience", 140), ("sams_usersband", 120),
+           ("sams_priorityscore", 90),
            ("sams_submitteremail", 200), ("createdon", 130)]
 SYS_COLS = [("sams_name", 220), ("sams_systemtype", 160), ("sams_access", 120), ("sams_connectoravailable", 120),
             ("sams_usecaseid", 240)]
@@ -266,6 +275,8 @@ def build_views(uc_code, sys_code):
         ("High Credit Band", f'<condition attribute="sams_creditband" operator="eq" value="{V + 3}" />', ("sams_estimatedmonthlycredits", True)),
         ("External Facing", f'<condition attribute="sams_audience" operator="in"><value>{V + 1}</value><value>{V + 2}</value></condition>', ("createdon", True)),
         ("By Priority", "", ("sams_priorityscore", True)),
+        ("Highest Value", f'<condition attribute="sams_status" operator="ne" value="{ST["Declined"]}" />',
+         ("sams_estimatedannualvalue", True)),
     ]
     for name, cond, order in custom:
         vid = gid(f"view:{name}")
@@ -401,6 +412,7 @@ def sitemap_xml(dashboard_id, views):
         + group("sams_grp_portfolio", "Portfolio", [
             sub("sams_sa_approved", "Approved Portfolio", f'Url="{list_url(views["Approved Portfolio"])}"'),
             sub("sams_sa_priority", "By Priority", f'Url="{list_url(views["By Priority"])}"'),
+            sub("sams_sa_value", "Highest Value", f'Url="{list_url(views["Highest Value"])}"'),
         ])
         + group("sams_grp_reference", "Reference", [
             sub("sams_sa_systems", "Target Systems", f'Entity="{SYS}"'),

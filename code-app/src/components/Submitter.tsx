@@ -18,28 +18,32 @@ export function Submitter({
 
   return (
     <div className="stack">
-      <section className="hero submitHero">
+      <header className="pageHeader">
         <div>
-          <p className="eyebrow">Submit an idea</p>
-          <h2>Have an idea for an agent?</h2>
-          <p>Chat with our intake assistant — about 5 minutes.</p>
+          <h2>Submit an idea</h2>
+          <p className="muted">
+            Describe your idea to the intake assistant. It takes about five minutes and recommends how it
+            could be built.
+          </p>
         </div>
         {config.intakeAgentUrl ? (
-          <button
-            className="btn primary"
-            type="button"
-            onClick={() => window.open(config.intakeAgentUrl, '_blank', 'noopener,noreferrer')}
-          >
-            Open intake assistant
-          </button>
+          <div className="pageHeader__actions">
+            <button
+              className="btn primary"
+              type="button"
+              onClick={() => window.open(config.intakeAgentUrl, '_blank', 'noopener,noreferrer')}
+            >
+              Open intake assistant
+            </button>
+          </div>
         ) : (
           <div className="adminNote">
             The intake assistant link is not configured yet. An admin must set sams_IntakeAgentUrl.
           </div>
         )}
-      </section>
+      </header>
       <section className="panel">
-        <h2>My submissions</h2>
+        <h3>My submissions</h3>
         <p className="muted">Showing submissions for {email || 'the signed-in user'}.</p>
         {!email ? (
           <Empty

@@ -1,4 +1,4 @@
-import { CREDIT_COLORS, type UseCaseRecord } from '../domain';
+import { CREDIT_COLORS, DATA_COLORS, type UseCaseRecord } from '../domain';
 import { Empty } from './Shared';
 
 const scoreTicks = [1, 2, 3, 4, 5];
@@ -31,7 +31,7 @@ export function Matrix({
           const x = ((record.feasibilityScore ?? 1) - 0.5) * 20;
           const y = ((record.valueScore ?? 1) - 0.5) * 20;
           const size = 24 + Math.min(30, (record.priorityScore ?? 1) * 1.2);
-          const color = record.creditBand === null ? '#737373' : CREDIT_COLORS[record.creditBand];
+          const color = record.creditBand === null ? DATA_COLORS.grey : CREDIT_COLORS[record.creditBand];
           return (
             <button
               key={record.id}

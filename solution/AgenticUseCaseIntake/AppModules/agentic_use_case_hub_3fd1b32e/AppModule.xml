@@ -12,6 +12,7 @@
   <AppModuleComponents>
     <AppModuleComponent type="1" schemaName="entity" />
     <AppModuleComponent type="1" schemaName="entity" />
+    <AppModuleComponent type="26" id="{8e23feff-ed1d-572b-8211-0b29dcb2d58b}" />
     <AppModuleComponent type="26" id="{0bb81807-f4e9-53f3-8def-20eb8513d914}" />
     <AppModuleComponent type="26" id="{eb2701cc-3827-490a-8eb5-374915883357}" />
     <AppModuleComponent type="26" id="{1b286045-4cc9-520d-97ca-54bf1afa8a61}" />

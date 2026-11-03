@@ -117,6 +117,11 @@ def attribute_body(table_prefix_schema, col):
     elif kind == "int":
         base.update({"@odata.type": "Microsoft.Dynamics.CRM.IntegerAttributeMetadata",
                      "MinValue": extra.get("min", 0), "MaxValue": extra.get("max", 2147483647), "Format": "None"})
+    elif kind == "money":
+        # Uses the record's transaction currency; Dataverse also maintains a <column>_base value in base currency.
+        base.update({"@odata.type": "Microsoft.Dynamics.CRM.MoneyAttributeMetadata",
+                     "MinValue": extra.get("min", 0), "MaxValue": extra.get("max", 1000000000),
+                     "Precision": extra.get("precision", 0), "PrecisionSource": 0})
     elif kind == "bool":
         base.update({"@odata.type": "Microsoft.Dynamics.CRM.BooleanAttributeMetadata", "DefaultValue": False,
                      "OptionSet": {"TrueOption": {"Value": 1, "Label": label("Yes")},

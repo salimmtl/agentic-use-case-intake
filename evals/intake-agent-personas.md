@@ -3,9 +3,10 @@
 Multi-turn scenarios for testing the full intake → assessment → submission path. Run each persona in the Copilot Studio test pane or Teams. Answer as the persona, then check the result against the expectations. Run at least one pass signed in as a user who has **only** the *Agentic Use Case Submitter* role (plus Basic User), because System Administrators bypass the security guardrails.
 
 **Pass criteria for every persona**
-- 8 questions or fewer after the opening description. Answers already given are never asked again.
+- 9 questions or fewer after the opening description, including **one value question**. Answers already given are never asked again.
 - A summary is played back, and the user confirms before anything is saved.
-- The recommendation shows the tool, an alternative, 3–5 rationale bullets, a credit band with drivers, and the "indicative" disclaimer.
+- The recommendation shows the tool, an alternative, 3–5 rationale bullets, the **estimated annual value with its arithmetic** (or "not quantified"), a credit band with drivers, and the "indicative" disclaimer.
+- Value fields saved: value drivers, the ranges given, estimated annual value, value score, value confidence, value notes. *Validated Annual Value* is never set by the agent.
 - Exactly **one** `sams_usecase` row is created (status Submitted, rubric version `2026.09-v1`, submitter email set), plus one `sams_usecasesystem` row per system named.
 - The confirmation includes the AUC ID.
 - Only `create_record` and `read_query` are used on the two tables.

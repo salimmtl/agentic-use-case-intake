@@ -7,26 +7,26 @@
     <FormActivationState>1</FormActivationState>
     <form>
       <tabs>
-        <tab name="Idea" id="{91A18190-75C1-49A6-8F85-3AB116CA6EC3}" expanded="true" showlabel="true">
+        <tab name="Idea" id="{AC07274F-E96F-4368-A960-9769458BD408}" expanded="true" showlabel="true">
           <labels>
             <label description="Idea" languagecode="1033" />
           </labels>
           <columns>
             <column width="100%">
               <sections>
-                <section name="Summary" id="{F59A5AE3-96C8-49B9-A734-4DBB02E013E3}" showlabel="true" showbar="false" columns="11">
+                <section name="Summary" id="{B377FBFB-1888-4C64-8C0A-83029D6CB86F}" showlabel="true" showbar="false" columns="11">
                   <labels>
                     <label description="Summary" languagecode="1033" />
                   </labels>
                   <rows>
                     <row>
-                      <cell id="{7A5D9781-07B1-4BBD-A2FD-FAF4FBC9BDBA}" showlabel="true">
+                      <cell id="{33AD7DC1-C474-4FB5-B55A-CBF9F947D658}" showlabel="true">
                         <labels>
                           <label description="Title" languagecode="1033" />
                         </labels>
                         <control id="sams_name" classid="{4273EDBD-AC1D-40d3-9FB2-095C621B552D}" datafieldname="sams_name" disabled="false" />
                       </cell>
-                      <cell id="{C3C37C64-BC01-4B42-92DE-A1B0F83A17B4}" showlabel="true">
+                      <cell id="{12BB3FE1-0083-4318-9EF0-986920F04E45}" showlabel="true">
                         <labels>
                           <label description="Use Case ID" languagecode="1033" />
                         </labels>
@@ -34,13 +34,13 @@
                       </cell>
                     </row>
                     <row>
-                      <cell id="{6D559265-942F-4C3B-8A25-AA182998F1C1}" showlabel="true">
+                      <cell id="{2BB6D7E0-F709-4540-A4F0-1052B0CE9D56}" showlabel="true">
                         <labels>
                           <label description="Submitter Email" languagecode="1033" />
                         </labels>
                         <control id="sams_submitteremail" classid="{ADA2203E-B4CD-49be-9DDF-234642B43B52}" datafieldname="sams_submitteremail" disabled="false" />
                       </cell>
-                      <cell id="{9BA4B55A-BA4C-4FB0-BAF4-0D4F6DAA9E36}" showlabel="true">
+                      <cell id="{5C80B121-50D8-4DF9-806E-A8FEF3264278}" showlabel="true">
                         <labels>
                           <label description="Urgency" languagecode="1033" />
                         </labels>
@@ -49,13 +49,13 @@
                     </row>
                   </rows>
                 </section>
-                <section name="The idea" id="{B629093C-3D2F-4ADF-A83E-19866CD3F422}" showlabel="true" showbar="false" columns="1">
+                <section name="The idea" id="{20255520-A9E1-442A-9FC9-4A2948D9C734}" showlabel="true" showbar="false" columns="1">
                   <labels>
                     <label description="The idea" languagecode="1033" />
                   </labels>
                   <rows>
                     <row>
-                      <cell id="{F739F567-5C44-4080-AA9B-F85B16A1F281}" showlabel="true">
+                      <cell id="{56FB0F78-92AD-4F52-BD5F-53D5B9F5E131}" showlabel="true">
                         <labels>
                           <label description="Problem Statement" languagecode="1033" />
                         </labels>
@@ -63,7 +63,7 @@
                       </cell>
                     </row>
                     <row>
-                      <cell id="{1F199F84-91DD-4D0E-AB75-0FC5E5824D08}" showlabel="true">
+                      <cell id="{7299EB8E-568E-4EC2-8329-7578CC12B760}" showlabel="true">
                         <labels>
                           <label description="Desired Outcome" languagecode="1033" />
                         </labels>
@@ -71,7 +71,7 @@
                       </cell>
                     </row>
                     <row>
-                      <cell id="{685F35BB-4210-4153-9791-ED9C9C4DF68F}" showlabel="true">
+                      <cell id="{A0A3C99D-1A9F-4D34-A9D4-C97549F7D3B2}" showlabel="true">
                         <labels>
                           <label description="Current Process" languagecode="1033" />
                         </labels>
@@ -79,19 +79,11 @@
                       </cell>
                     </row>
                     <row>
-                      <cell id="{E1BE5D07-B361-46FE-AEFA-C6BB023728DF}" showlabel="true">
+                      <cell id="{C189ECE7-B0C6-4AEE-904A-8CE20C0B3701}" showlabel="true">
                         <labels>
                           <label description="Example Request or Trigger" languagecode="1033" />
                         </labels>
                         <control id="sams_examplerequest" classid="{E0DECE4B-6FC8-4a8f-A065-082708572369}" datafieldname="sams_examplerequest" disabled="false" />
-                      </cell>
-                    </row>
-                    <row>
-                      <cell id="{43B9B294-2538-4F4D-AB29-A54B2C60549C}" showlabel="true">
-                        <labels>
-                          <label description="Hours Saved per Month" languagecode="1033" />
-                        </labels>
-                        <control id="sams_hourssavedpermonth" classid="{C6D124CA-7EDA-4a60-AEA9-7FB8D318B68F}" datafieldname="sams_hourssavedpermonth" disabled="false" />
                       </cell>
                     </row>
                   </rows>
@@ -100,26 +92,26 @@
             </column>
           </columns>
         </tab>
-        <tab name="Profile" id="{2CE64229-B04F-42DE-A115-F4B35AC6DD72}" expanded="true" showlabel="true">
+        <tab name="Profile" id="{8F2D270A-6A4F-479D-B536-AE05AE3D3BDE}" expanded="true" showlabel="true">
           <labels>
             <label description="Profile" languagecode="1033" />
           </labels>
           <columns>
             <column width="100%">
               <sections>
-                <section name="Who and how often" id="{DFBB6849-ABAC-4317-BF6B-9DBC91205A0A}" showlabel="true" showbar="false" columns="11">
+                <section name="Who and how often" id="{BD42B632-59EB-4751-95BA-C74317BD7CAB}" showlabel="true" showbar="false" columns="11">
                   <labels>
                     <label description="Who and how often" languagecode="1033" />
                   </labels>
                   <rows>
                     <row>
-                      <cell id="{D58256F0-8348-442C-8386-AD5FEF9C61B0}" showlabel="true">
+                      <cell id="{6CFC1A6C-1537-45A5-B157-B61DCC53CA11}" showlabel="true">
                         <labels>
                           <label description="Audience" languagecode="1033" />
                         </labels>
                         <control id="sams_audience" classid="{3EF39988-22BB-4f0b-BBBE-64B5A3748AEE}" datafieldname="sams_audience" disabled="false" />
                       </cell>
-                      <cell id="{266BA6D5-3FAF-46C7-9FD4-31A67E33FEB6}" showlabel="true">
+                      <cell id="{217A4309-D4F6-4C42-B1E0-4EB10643FD81}" showlabel="true">
                         <labels>
                           <label description="Number of Users" languagecode="1033" />
                         </labels>
@@ -127,13 +119,13 @@
                       </cell>
                     </row>
                     <row>
-                      <cell id="{B4E8DC18-E3B5-488F-BD9A-9B82CF38EDDF}" showlabel="true">
+                      <cell id="{4FE554B3-4D2D-4D25-B37E-93B039533908}" showlabel="true">
                         <labels>
                           <label description="Usage Frequency" languagecode="1033" />
                         </labels>
                         <control id="sams_usagefrequency" classid="{3EF39988-22BB-4f0b-BBBE-64B5A3748AEE}" datafieldname="sams_usagefrequency" disabled="false" />
                       </cell>
-                      <cell id="{7CAC6BC4-68B3-490E-A6EE-61D5E9034A6B}" showlabel="true">
+                      <cell id="{C8E52DF1-71EE-4A0E-B9F8-F658BC5C8E7B}" showlabel="true">
                         <labels>
                           <label description="Where Users Will Use It" languagecode="1033" />
                         </labels>
@@ -141,13 +133,13 @@
                       </cell>
                     </row>
                     <row>
-                      <cell id="{0BF2FCA9-78BF-4F88-8F78-458DDF6B4796}" showlabel="true">
+                      <cell id="{97A38A7D-B036-4816-B0CF-0D44644FD096}" showlabel="true">
                         <labels>
                           <label description="Users Have M365 Copilot" languagecode="1033" />
                         </labels>
                         <control id="sams_copilotlicence" classid="{3EF39988-22BB-4f0b-BBBE-64B5A3748AEE}" datafieldname="sams_copilotlicence" disabled="false" />
                       </cell>
-                      <cell id="{12BCB727-1D14-485A-A173-0282CE41345A}" showlabel="true">
+                      <cell id="{CA77971A-52F7-4016-BB38-B14A43A36872}" showlabel="true">
                         <labels>
                           <label description="Data Sensitivity" languagecode="1033" />
                         </labels>
@@ -156,19 +148,19 @@
                     </row>
                   </rows>
                 </section>
-                <section name="What it must do" id="{BDCD07CE-B70E-4656-A8AD-91D6A137BE4C}" showlabel="true" showbar="false" columns="11">
+                <section name="What it must do" id="{6ECA77D7-67D9-4092-B72B-A8AC813A2E5D}" showlabel="true" showbar="false" columns="11">
                   <labels>
                     <label description="What it must do" languagecode="1033" />
                   </labels>
                   <rows>
                     <row>
-                      <cell id="{B561D295-5707-4CCE-8CD0-B5380C335412}" showlabel="true">
+                      <cell id="{E0E7717D-6D50-4827-A00B-760C709C14F4}" showlabel="true">
                         <labels>
                           <label description="What It Must Do" languagecode="1033" />
                         </labels>
                         <control id="sams_capabilities" classid="{4AA28AB7-9C13-4F57-A73D-AD894D048B5F}" datafieldname="sams_capabilities" disabled="false" />
                       </cell>
-                      <cell id="{FF23CDD8-A8AD-4810-8081-97A83DB5062B}" showlabel="true">
+                      <cell id="{AB5D8820-C770-4610-88EF-53EEF052B6DE}" showlabel="true">
                         <labels>
                           <label description="Data Sources" languagecode="1033" />
                         </labels>
@@ -176,13 +168,13 @@
                       </cell>
                     </row>
                     <row>
-                      <cell id="{CEB5E383-3D4B-4B3A-B6A7-D273D43292D6}" showlabel="true">
+                      <cell id="{3896A9D5-8A8F-4FD9-8C01-B1DA22976998}" showlabel="true">
                         <labels>
                           <label description="Process Predictability" languagecode="1033" />
                         </labels>
                         <control id="sams_predictability" classid="{3EF39988-22BB-4f0b-BBBE-64B5A3748AEE}" datafieldname="sams_predictability" disabled="false" />
                       </cell>
-                      <cell id="{F310250E-8FC2-44CC-A8B9-93F5BE8E502A}" showlabel="true">
+                      <cell id="{16E1E24E-2416-40D6-8106-4D70245AACC7}" showlabel="true">
                         <labels>
                           <label description="Document Heavy" languagecode="1033" />
                         </labels>
@@ -195,26 +187,26 @@
             </column>
           </columns>
         </tab>
-        <tab name="Recommendation" id="{83760053-91E9-4985-BF6D-8F6C7C0F1D1F}" expanded="true" showlabel="true">
+        <tab name="Recommendation" id="{C3F20453-BDD2-4145-BC52-3F9A333D4168}" expanded="true" showlabel="true">
           <labels>
             <label description="Recommendation" languagecode="1033" />
           </labels>
           <columns>
             <column width="100%">
               <sections>
-                <section name="Recommended tool" id="{309A9217-62C2-42EA-83BA-76E5AF29252B}" showlabel="true" showbar="false" columns="11">
+                <section name="Recommended tool" id="{6FE8AD97-4F13-421B-B010-97452C7D1BB4}" showlabel="true" showbar="false" columns="11">
                   <labels>
                     <label description="Recommended tool" languagecode="1033" />
                   </labels>
                   <rows>
                     <row>
-                      <cell id="{F6E1FAB2-145E-46C6-8C7D-38F56FCB00E6}" showlabel="true">
+                      <cell id="{A3524A96-21D0-47D8-911F-31A4A80D0720}" showlabel="true">
                         <labels>
                           <label description="Recommended Tool" languagecode="1033" />
                         </labels>
                         <control id="sams_recommendedtool" classid="{3EF39988-22BB-4f0b-BBBE-64B5A3748AEE}" datafieldname="sams_recommendedtool" disabled="false" />
                       </cell>
-                      <cell id="{815B999A-D13E-482B-8146-FE3974BD8D6C}" showlabel="true">
+                      <cell id="{992E3F41-88A7-4104-B166-91A026E06F7F}" showlabel="true">
                         <labels>
                           <label description="Alternative Tool" languagecode="1033" />
                         </labels>
@@ -222,13 +214,13 @@
                       </cell>
                     </row>
                     <row>
-                      <cell id="{B8B3F5CB-2733-47FB-B33A-8896E0A2C271}" showlabel="true">
+                      <cell id="{77177962-8E23-4692-A357-18D9A347389C}" showlabel="true">
                         <labels>
                           <label description="Complexity" languagecode="1033" />
                         </labels>
                         <control id="sams_complexity" classid="{3EF39988-22BB-4f0b-BBBE-64B5A3748AEE}" datafieldname="sams_complexity" disabled="false" />
                       </cell>
-                      <cell id="{7576904A-28BA-49F8-B48C-18442028F3DF}" showlabel="true">
+                      <cell id="{9A0526A2-BEBE-43C1-911B-331216AA779F}" showlabel="true">
                         <labels>
                           <label description="Confidence" languagecode="1033" />
                         </labels>
@@ -237,13 +229,13 @@
                     </row>
                   </rows>
                 </section>
-                <section name="Rationale" id="{050D9D6D-9966-4288-90D1-D79CF3895931}" showlabel="true" showbar="false" columns="1">
+                <section name="Rationale" id="{3C0D59EB-9D1E-4CA0-8467-985FCC10F719}" showlabel="true" showbar="false" columns="1">
                   <labels>
                     <label description="Rationale" languagecode="1033" />
                   </labels>
                   <rows>
                     <row>
-                      <cell id="{35331547-86F5-4250-AA81-CB6DAD0B9C92}" showlabel="true">
+                      <cell id="{ABBA053E-1DF3-406A-B21D-440CD204897E}" showlabel="true">
                         <labels>
                           <label description="Rationale" languagecode="1033" />
                         </labels>
@@ -251,7 +243,7 @@
                       </cell>
                     </row>
                     <row>
-                      <cell id="{5D9671BA-1E5D-4D0B-9CC0-80B0437FD458}" showlabel="true">
+                      <cell id="{E4FCA09C-1CBE-4550-B541-2C10687E938B}" showlabel="true">
                         <labels>
                           <label description="Assumptions and Open Questions" languagecode="1033" />
                         </labels>
@@ -260,19 +252,19 @@
                     </row>
                   </rows>
                 </section>
-                <section name="Credit estimate" id="{619E5B19-FBFF-42B4-B9D3-8FF462AAED06}" showlabel="true" showbar="false" columns="11">
+                <section name="Credit estimate" id="{CA49DBEC-E19E-4209-8B2A-9E2E0BB9C9D0}" showlabel="true" showbar="false" columns="11">
                   <labels>
                     <label description="Credit estimate" languagecode="1033" />
                   </labels>
                   <rows>
                     <row>
-                      <cell id="{CDA5226F-AE39-4398-A598-549AEECCFC7B}" showlabel="true">
+                      <cell id="{E0E54A65-989A-47A1-9FF4-4D7136E96ED7}" showlabel="true">
                         <labels>
                           <label description="Credit Band" languagecode="1033" />
                         </labels>
                         <control id="sams_creditband" classid="{3EF39988-22BB-4f0b-BBBE-64B5A3748AEE}" datafieldname="sams_creditband" disabled="false" />
                       </cell>
-                      <cell id="{F01C2204-A620-432E-8390-CE39B1C27C68}" showlabel="true">
+                      <cell id="{018AE050-1BBE-4C38-9709-3DE7A1496594}" showlabel="true">
                         <labels>
                           <label description="Estimated Monthly Credits" languagecode="1033" />
                         </labels>
@@ -281,13 +273,13 @@
                     </row>
                   </rows>
                 </section>
-                <section name="Credit drivers" id="{9D1B462E-F60D-4BEB-A4C2-58E2A4C5030D}" showlabel="false" showbar="false" columns="1">
+                <section name="Credit drivers" id="{CFFDAD7B-372A-4DB7-B1CF-42402F0A0C51}" showlabel="false" showbar="false" columns="1">
                   <labels>
                     <label description="Credit drivers" languagecode="1033" />
                   </labels>
                   <rows>
                     <row>
-                      <cell id="{B0E3F1B3-7ABF-4C07-B687-7065BFD9CAC7}" showlabel="true">
+                      <cell id="{5B43A128-DA4E-437D-86D3-AB59CCB5822B}" showlabel="true">
                         <labels>
                           <label description="Credit Drivers" languagecode="1033" />
                         </labels>
@@ -296,37 +288,36 @@
                     </row>
                   </rows>
                 </section>
-                <section name="Scores" id="{E0497736-C315-401E-A016-E659C9F9D450}" showlabel="true" showbar="false" columns="11">
+                <section name="Scores" id="{A18C6267-F960-4172-B08C-917B227E24EE}" showlabel="true" showbar="false" columns="11">
                   <labels>
                     <label description="Scores" languagecode="1033" />
                   </labels>
                   <rows>
                     <row>
-                      <cell id="{05055474-CA23-49C8-9CED-8247659AB35E}" showlabel="true">
-                        <labels>
-                          <label description="Value Score" languagecode="1033" />
-                        </labels>
-                        <control id="sams_valuescore" classid="{C6D124CA-7EDA-4a60-AEA9-7FB8D318B68F}" datafieldname="sams_valuescore" disabled="false" />
-                      </cell>
-                      <cell id="{9D67E118-367F-4C24-BC06-A9058D843E70}" showlabel="true">
+                      <cell id="{057C244C-990F-4EF6-AF6F-34BFFCEA5CF7}" showlabel="true">
                         <labels>
                           <label description="Feasibility Score" languagecode="1033" />
                         </labels>
                         <control id="sams_feasibilityscore" classid="{C6D124CA-7EDA-4a60-AEA9-7FB8D318B68F}" datafieldname="sams_feasibilityscore" disabled="false" />
                       </cell>
-                    </row>
-                    <row>
-                      <cell id="{20A01C9A-42A0-4C7C-9D46-0AAE9EEC1020}" showlabel="true">
+                      <cell id="{46DCB817-F3F0-472E-8298-490D0E2DFE98}" showlabel="true">
                         <labels>
                           <label description="Priority Score" languagecode="1033" />
                         </labels>
                         <control id="sams_priorityscore" classid="{C6D124CA-7EDA-4a60-AEA9-7FB8D318B68F}" datafieldname="sams_priorityscore" disabled="false" />
                       </cell>
-                      <cell id="{9BB60999-578C-488B-8F7B-E58D1D5920A8}" showlabel="true">
+                    </row>
+                    <row>
+                      <cell id="{346C8BBA-EFDB-43B1-8E06-4C31A50470E8}" showlabel="true">
                         <labels>
                           <label description="Rubric Version" languagecode="1033" />
                         </labels>
                         <control id="sams_rubricversion" classid="{4273EDBD-AC1D-40d3-9FB2-095C621B552D}" datafieldname="sams_rubricversion" disabled="false" />
+                      </cell>
+                      <cell id="{B1104C14-55A7-4DD0-BCE0-B1A060A51470}" showlabel="false">
+                        <labels>
+                          <label description="" languagecode="1033" />
+                        </labels>
                       </cell>
                     </row>
                   </rows>
@@ -335,26 +326,122 @@
             </column>
           </columns>
         </tab>
-        <tab name="Review" id="{C0ADF95C-F9D6-4D61-8DC9-159D4086FC0A}" expanded="true" showlabel="true">
+        <tab name="Value" id="{A830A6B8-96E3-450A-9DE7-E97C7E09D652}" expanded="true" showlabel="true">
+          <labels>
+            <label description="Value" languagecode="1033" />
+          </labels>
+          <columns>
+            <column width="100%">
+              <sections>
+                <section name="Value estimate" id="{EC0DB6A8-EB6B-49D4-84FB-CC428E7D05D3}" showlabel="true" showbar="false" columns="11">
+                  <labels>
+                    <label description="Value estimate" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{F8E6308C-3F88-48CF-92BB-4867F9D61C22}" showlabel="true">
+                        <labels>
+                          <label description="Estimated Annual Value" languagecode="1033" />
+                        </labels>
+                        <control id="sams_estimatedannualvalue" classid="{533B9108-5A8B-42cb-BD37-52D1B8E7C741}" datafieldname="sams_estimatedannualvalue" disabled="false" />
+                      </cell>
+                      <cell id="{F14C4214-8EBA-452D-958F-1B40DFD71763}" showlabel="true">
+                        <labels>
+                          <label description="Validated Annual Value" languagecode="1033" />
+                        </labels>
+                        <control id="sams_validatedannualvalue" classid="{533B9108-5A8B-42cb-BD37-52D1B8E7C741}" datafieldname="sams_validatedannualvalue" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{F19122F9-2F87-4F2D-86C9-99B8C1AE7188}" showlabel="true">
+                        <labels>
+                          <label description="Value Score" languagecode="1033" />
+                        </labels>
+                        <control id="sams_valuescore" classid="{C6D124CA-7EDA-4a60-AEA9-7FB8D318B68F}" datafieldname="sams_valuescore" disabled="false" />
+                      </cell>
+                      <cell id="{EB844C2E-4129-4267-B776-4CF222C9CD88}" showlabel="true">
+                        <labels>
+                          <label description="Value Confidence" languagecode="1033" />
+                        </labels>
+                        <control id="sams_valueconfidence" classid="{3EF39988-22BB-4f0b-BBBE-64B5A3748AEE}" datafieldname="sams_valueconfidence" disabled="false" />
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+                <section name="What the submitter told us" id="{40EB640D-FE80-449B-8FE1-8BB914E3C138}" showlabel="true" showbar="false" columns="11">
+                  <labels>
+                    <label description="What the submitter told us" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{8AC676C0-8D51-4F6E-BA7E-A740F331FD69}" showlabel="true">
+                        <labels>
+                          <label description="Value Drivers" languagecode="1033" />
+                        </labels>
+                        <control id="sams_valuedrivers" classid="{4AA28AB7-9C13-4F57-A73D-AD894D048B5F}" datafieldname="sams_valuedrivers" disabled="false" />
+                      </cell>
+                      <cell id="{1FE18EE9-3B7D-486A-BA7E-B069462354B6}" showlabel="true">
+                        <labels>
+                          <label description="Hours Saved per Month" languagecode="1033" />
+                        </labels>
+                        <control id="sams_hourssavedpermonth" classid="{C6D124CA-7EDA-4a60-AEA9-7FB8D318B68F}" datafieldname="sams_hourssavedpermonth" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{9EC90C1C-E112-4C2D-AAED-CB3C54FFBB55}" showlabel="true">
+                        <labels>
+                          <label description="Annual Cost Savings (range)" languagecode="1033" />
+                        </labels>
+                        <control id="sams_costsavingsband" classid="{3EF39988-22BB-4f0b-BBBE-64B5A3748AEE}" datafieldname="sams_costsavingsband" disabled="false" />
+                      </cell>
+                      <cell id="{9A52AEB8-E893-4CF2-9C7E-B698CE0B620E}" showlabel="true">
+                        <labels>
+                          <label description="Annual Revenue Impact (range)" languagecode="1033" />
+                        </labels>
+                        <control id="sams_revenueimpactband" classid="{3EF39988-22BB-4f0b-BBBE-64B5A3748AEE}" datafieldname="sams_revenueimpactband" disabled="false" />
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+                <section name="Value notes" id="{7076CA11-8202-40AB-AD79-C84647C0A04A}" showlabel="false" showbar="false" columns="1">
+                  <labels>
+                    <label description="Value notes" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{FED9C915-9AEA-4D44-9C4A-295B742AC809}" showlabel="true">
+                        <labels>
+                          <label description="Value Notes" languagecode="1033" />
+                        </labels>
+                        <control id="sams_valuenotes" classid="{E0DECE4B-6FC8-4a8f-A065-082708572369}" datafieldname="sams_valuenotes" disabled="false" />
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+              </sections>
+            </column>
+          </columns>
+        </tab>
+        <tab name="Review" id="{BD89BAA1-6F56-40F5-A3A7-6CF14B0CB36A}" expanded="true" showlabel="true">
           <labels>
             <label description="Review" languagecode="1033" />
           </labels>
           <columns>
             <column width="100%">
               <sections>
-                <section name="Decision" id="{3FC70CFC-3DFE-407D-A7B9-D71F60ADD5B6}" showlabel="true" showbar="false" columns="11">
+                <section name="Decision" id="{86B49AE8-0596-426A-BB6A-4E9492573FD3}" showlabel="true" showbar="false" columns="11">
                   <labels>
                     <label description="Decision" languagecode="1033" />
                   </labels>
                   <rows>
                     <row>
-                      <cell id="{A6E233C0-D489-4736-9B00-701CF1D28577}" showlabel="true">
+                      <cell id="{43F4F5E7-C28E-4D61-95CC-73118883A7A7}" showlabel="true">
                         <labels>
                           <label description="Status" languagecode="1033" />
                         </labels>
                         <control id="sams_status" classid="{3EF39988-22BB-4f0b-BBBE-64B5A3748AEE}" datafieldname="sams_status" disabled="false" />
                       </cell>
-                      <cell id="{23680468-0A2B-4105-86CF-B3A659CA3178}" showlabel="true">
+                      <cell id="{B77D0A3C-EE47-461B-BD4E-F5B898EE1092}" showlabel="true">
                         <labels>
                           <label description="Final Tool" languagecode="1033" />
                         </labels>
@@ -362,13 +449,13 @@
                       </cell>
                     </row>
                     <row>
-                      <cell id="{8949FE6B-D555-45A4-9FB6-A59AD9F6E9E2}" showlabel="true">
+                      <cell id="{BE8FCA0B-BEE5-4DF7-B145-E154EF125E4C}" showlabel="true">
                         <labels>
                           <label description="Reviewed By" languagecode="1033" />
                         </labels>
                         <control id="sams_reviewedby" classid="{ADA2203E-B4CD-49be-9DDF-234642B43B52}" datafieldname="sams_reviewedby" disabled="false" />
                       </cell>
-                      <cell id="{E0B32BC0-7FBC-4723-A2B0-72B8F23188A2}" showlabel="true">
+                      <cell id="{2376F7BF-023A-4D45-90B8-B31B09D8F53E}" showlabel="true">
                         <labels>
                           <label description="Decision Date" languagecode="1033" />
                         </labels>
@@ -377,13 +464,13 @@
                     </row>
                   </rows>
                 </section>
-                <section name="Notes" id="{DFE808AA-F54D-4CA2-A442-D41020DF61D4}" showlabel="true" showbar="false" columns="1">
+                <section name="Notes" id="{E039F7AB-F0F9-4D11-B355-EA68C6ECC3FB}" showlabel="true" showbar="false" columns="1">
                   <labels>
                     <label description="Notes" languagecode="1033" />
                   </labels>
                   <rows>
                     <row>
-                      <cell id="{BF2B62A9-EE3F-401A-B2FE-266A0A558976}" showlabel="true">
+                      <cell id="{4BF0373C-D909-455A-8E29-DE52A683C1AC}" showlabel="true">
                         <labels>
                           <label description="Information Needed" languagecode="1033" />
                         </labels>
@@ -391,7 +478,7 @@
                       </cell>
                     </row>
                     <row>
-                      <cell id="{40D58E81-7EB3-4DA1-9381-00513AD64245}" showlabel="true">
+                      <cell id="{C0B78501-CA94-46A6-992C-2EF9B8FD6865}" showlabel="true">
                         <labels>
                           <label description="Reviewer Notes" languagecode="1033" />
                         </labels>
@@ -404,20 +491,20 @@
             </column>
           </columns>
         </tab>
-        <tab name="Target systems" id="{97F2475C-D823-42E4-8524-C62AEA5625D3}" expanded="true" showlabel="true">
+        <tab name="Target systems" id="{33921A02-5407-402E-BE44-4D5BF7635166}" expanded="true" showlabel="true">
           <labels>
             <label description="Target systems" languagecode="1033" />
           </labels>
           <columns>
             <column width="100%">
               <sections>
-                <section name="Target systems" id="{E7473E5B-D8AD-4F92-B14D-AED9078C0145}" showlabel="false" showbar="false" columns="1">
+                <section name="Target systems" id="{E647625B-D070-4B33-8E6B-C924D1CBCC98}" showlabel="false" showbar="false" columns="1">
                   <labels>
                     <label description="Target systems" languagecode="1033" />
                   </labels>
                   <rows>
                     <row>
-                      <cell id="{3FCA3963-A0B6-4A38-91B5-4B5CD4FC6053}" showlabel="false" rowspan="8" colspan="1" auto="false">
+                      <cell id="{24E4EF29-DB52-4DAD-8D00-A721CC3D48E8}" showlabel="false" rowspan="8" colspan="1" auto="false">
                         <labels>
                           <label description="Target Systems" languagecode="1033" />
                         </labels>
@@ -446,20 +533,20 @@
             </column>
           </columns>
         </tab>
-        <tab name="Conversation" id="{64E0076D-DC84-4D7F-A77A-92FED663C00F}" expanded="false" showlabel="true">
+        <tab name="Conversation" id="{79C0FD29-A00D-407B-A91F-3C6AD9090AC8}" expanded="false" showlabel="true">
           <labels>
             <label description="Conversation" languagecode="1033" />
           </labels>
           <columns>
             <column width="100%">
               <sections>
-                <section name="Intake conversation" id="{C587E6CB-90AE-4232-A33F-61D3A37FC9EB}" showlabel="true" showbar="false" columns="1">
+                <section name="Intake conversation" id="{E5CBEB8A-BE76-462D-9541-D0C26F519E75}" showlabel="true" showbar="false" columns="1">
                   <labels>
                     <label description="Intake conversation" languagecode="1033" />
                   </labels>
                   <rows>
                     <row>
-                      <cell id="{B857F0F5-BA6D-4335-93F5-975033D11174}" showlabel="true">
+                      <cell id="{F5E1CAB5-B326-4FB5-8E3C-A155F1236423}" showlabel="true">
                         <labels>
                           <label description="Conversation Summary" languagecode="1033" />
                         </labels>
@@ -467,7 +554,7 @@
                       </cell>
                     </row>
                     <row>
-                      <cell id="{995F28EB-D4BF-48FF-B8E5-4349D95771DC}" showlabel="true">
+                      <cell id="{2DA373CC-D650-4013-9452-1456399962E6}" showlabel="true">
                         <labels>
                           <label description="Conversation ID" languagecode="1033" />
                         </labels>
@@ -476,13 +563,13 @@
                     </row>
                   </rows>
                 </section>
-                <section name="Timeline" id="{03DFED7A-181D-48B9-83D8-D68B05A9674E}" showlabel="false" showbar="false" columns="1">
+                <section name="Timeline" id="{8009357E-7124-4416-99DC-DD4D979845E4}" showlabel="false" showbar="false" columns="1">
                   <labels>
                     <label description="Timeline" languagecode="1033" />
                   </labels>
                   <rows>
                     <row>
-                      <cell id="{29ED0847-9B2E-4B24-A10A-3294635DC81B}" showlabel="false" colspan="1" auto="false" rowspan="12">
+                      <cell id="{D1B97674-D8F4-420E-BCB9-3B69FF01CB7A}" showlabel="false" colspan="1" auto="false" rowspan="12">
                         <labels>
                           <label description="Timeline" languagecode="1033" />
                         </labels>
@@ -500,28 +587,34 @@
           </columns>
         </tab>
       </tabs>
-      <header id="{D6C25785-75AF-4CEF-8F4F-DC8EA1817B21}" celllabelposition="Top" columns="1111" labelwidth="115" celllabelalignment="Left">
+      <header id="{B1C1CAB1-5E36-4AC8-A36E-E5C3E61A9E21}" celllabelposition="Top" columns="11111" labelwidth="115" celllabelalignment="Left">
         <rows>
           <row>
-            <cell id="{06071728-C5C9-4131-870D-129B75116BCF}" showlabel="true">
+            <cell id="{A9AF1830-62B8-4E85-84CC-7A3D8649435A}" showlabel="true">
               <labels>
                 <label description="Status" languagecode="1033" />
               </labels>
               <control id="header_sams_status" classid="{3EF39988-22BB-4f0b-BBBE-64B5A3748AEE}" datafieldname="sams_status" disabled="false" />
             </cell>
-            <cell id="{6ECBC534-B44A-4F85-A59C-AB246BB5C815}" showlabel="true">
+            <cell id="{6AC1DBF6-C07E-439E-AD27-1702703D783C}" showlabel="true">
               <labels>
                 <label description="Recommended Tool" languagecode="1033" />
               </labels>
               <control id="header_sams_recommendedtool" classid="{3EF39988-22BB-4f0b-BBBE-64B5A3748AEE}" datafieldname="sams_recommendedtool" disabled="false" />
             </cell>
-            <cell id="{C61D354E-E7BF-4BAB-B502-CE0C14701C10}" showlabel="true">
+            <cell id="{4E3931E4-9AE3-44AC-945F-50EB9AA4F6A6}" showlabel="true">
+              <labels>
+                <label description="Estimated Annual Value" languagecode="1033" />
+              </labels>
+              <control id="header_sams_estimatedannualvalue" classid="{533B9108-5A8B-42cb-BD37-52D1B8E7C741}" datafieldname="sams_estimatedannualvalue" disabled="false" />
+            </cell>
+            <cell id="{0BF661E3-DFE1-4DC7-BE17-E4FFE9992324}" showlabel="true">
               <labels>
                 <label description="Credit Band" languagecode="1033" />
               </labels>
               <control id="header_sams_creditband" classid="{3EF39988-22BB-4f0b-BBBE-64B5A3748AEE}" datafieldname="sams_creditband" disabled="false" />
             </cell>
-            <cell id="{018B8B1E-00E0-4F09-BB3A-FE2FDA0C89C9}" showlabel="true">
+            <cell id="{E6875D0B-8A7D-486B-990E-AFFEAA7F58E1}" showlabel="true">
               <labels>
                 <label description="Submitter Email" languagecode="1033" />
               </labels>
@@ -530,7 +623,7 @@
           </row>
         </rows>
       </header>
-      <footer id="{910BF0FA-A972-4884-B27C-98B8C2232D37}" celllabelposition="Top" columns="111" labelwidth="115" celllabelalignment="Left">
+      <footer id="{AD9D462D-AA6B-434A-A938-3451FB8E910A}" celllabelposition="Top" columns="111" labelwidth="115" celllabelalignment="Left">
         <rows />
       </footer>
     </form>

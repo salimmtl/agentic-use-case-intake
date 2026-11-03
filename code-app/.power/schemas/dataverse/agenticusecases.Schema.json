@@ -72,6 +72,14 @@
           "required": true,
           "maxLength": 100
         },
+        "exchangerate": {
+          "type": "string",
+          "title": "Exchange Rate",
+          "x-ms-dataverse-attribute": "exchangerate",
+          "x-ms-dataverse-type": "DecimalType",
+          "x-ms-schema-name": "ExchangeRate",
+          "x-ms-read-only": true
+        },
         "importsequencenumber": {
           "type": "string",
           "title": "Import Sequence Number",
@@ -311,7 +319,32 @@
           "title": "What It Must Do",
           "x-ms-dataverse-attribute": "sams_capabilities",
           "x-ms-dataverse-type": "MultiSelectPicklistType",
-          "x-ms-schema-name": "sams_Capabilities"
+          "x-ms-schema-name": "sams_Capabilities",
+          "enum": [
+            "Answer questions",
+            "Draft or summarize content",
+            "Take actions in systems",
+            "Run on its own when something happens",
+            "Work through multi-step tasks with judgment"
+          ],
+          "x-ms-enum-values": [
+            726410000,
+            726410001,
+            726410002,
+            726410003,
+            726410004
+          ],
+          "Color": [
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "x-ms-optionsetmetadataid": "aafc463a-36b8-f111-aaae-7c1e52067fec",
+          "x-ms-isGlobal": true,
+          "x-ms-optionsetdisplayname": "Agent Capabilities",
+          "x-ms-optionSetType": "Picklist"
         },
         "sams_capabilitiesname": {
           "type": "string",
@@ -442,6 +475,49 @@
           "x-ms-schema-name": "sams_copilotlicenceName",
           "x-ms-read-only": true
         },
+        "sams_costsavingsband": {
+          "type": "string",
+          "title": "Annual Cost Savings (range)",
+          "x-ms-dataverse-attribute": "sams_costsavingsband",
+          "x-ms-dataverse-type": "PicklistType",
+          "x-ms-schema-name": "sams_CostSavingsBand",
+          "enum": [
+            "Under 10,000",
+            "10,000 to 50,000",
+            "50,000 to 250,000",
+            "250,000 to 1 million",
+            "Over 1 million",
+            "Not sure"
+          ],
+          "x-ms-enum-values": [
+            726410000,
+            726410001,
+            726410002,
+            726410003,
+            726410004,
+            726410005
+          ],
+          "Color": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "x-ms-optionsetmetadataid": "761de883-acd7-f111-84ea-7c1e52408682",
+          "x-ms-isGlobal": true,
+          "x-ms-optionsetdisplayname": "Annual Value Range",
+          "x-ms-optionSetType": "Picklist"
+        },
+        "sams_costsavingsbandname": {
+          "type": "string",
+          "title": "sams_costsavingsbandname",
+          "x-ms-dataverse-attribute": "sams_costsavingsbandname",
+          "x-ms-dataverse-type": "VirtualType",
+          "x-ms-schema-name": "sams_costsavingsbandName",
+          "x-ms-read-only": true
+        },
         "sams_creditband": {
           "type": "string",
           "title": "Credit Band",
@@ -500,7 +576,32 @@
           "title": "Data Sources",
           "x-ms-dataverse-attribute": "sams_datasources",
           "x-ms-dataverse-type": "MultiSelectPicklistType",
-          "x-ms-schema-name": "sams_DataSources"
+          "x-ms-schema-name": "sams_DataSources",
+          "enum": [
+            "Public web",
+            "Documents and SharePoint",
+            "Email, Teams and calendar",
+            "Business systems (CRM, ERP, ticketing...)",
+            "None or not sure"
+          ],
+          "x-ms-enum-values": [
+            726410000,
+            726410001,
+            726410002,
+            726410003,
+            726410004
+          ],
+          "Color": [
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "x-ms-optionsetmetadataid": "a6fc463a-36b8-f111-aaae-7c1e52067fec",
+          "x-ms-isGlobal": true,
+          "x-ms-optionsetdisplayname": "Data Sources",
+          "x-ms-optionSetType": "Picklist"
         },
         "sams_datasourcesname": {
           "type": "string",
@@ -554,6 +655,21 @@
           "x-ms-dataverse-attribute": "sams_documentheavyname",
           "x-ms-dataverse-type": "VirtualType",
           "x-ms-schema-name": "sams_documentheavyName",
+          "x-ms-read-only": true
+        },
+        "sams_estimatedannualvalue": {
+          "type": "string",
+          "title": "Estimated Annual Value",
+          "x-ms-dataverse-attribute": "sams_estimatedannualvalue",
+          "x-ms-dataverse-type": "MoneyType",
+          "x-ms-schema-name": "sams_EstimatedAnnualValue"
+        },
+        "sams_estimatedannualvalue_base": {
+          "type": "string",
+          "title": "Estimated Annual Value (Base)",
+          "x-ms-dataverse-attribute": "sams_estimatedannualvalue_base",
+          "x-ms-dataverse-type": "MoneyType",
+          "x-ms-schema-name": "sams_estimatedannualvalue_Base",
           "x-ms-read-only": true
         },
         "sams_estimatedmonthlycredits": {
@@ -753,6 +869,49 @@
           "x-ms-dataverse-attribute": "sams_recommendedtoolname",
           "x-ms-dataverse-type": "VirtualType",
           "x-ms-schema-name": "sams_recommendedtoolName",
+          "x-ms-read-only": true
+        },
+        "sams_revenueimpactband": {
+          "type": "string",
+          "title": "Annual Revenue Impact (range)",
+          "x-ms-dataverse-attribute": "sams_revenueimpactband",
+          "x-ms-dataverse-type": "PicklistType",
+          "x-ms-schema-name": "sams_RevenueImpactBand",
+          "enum": [
+            "Under 10,000",
+            "10,000 to 50,000",
+            "50,000 to 250,000",
+            "250,000 to 1 million",
+            "Over 1 million",
+            "Not sure"
+          ],
+          "x-ms-enum-values": [
+            726410000,
+            726410001,
+            726410002,
+            726410003,
+            726410004,
+            726410005
+          ],
+          "Color": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "x-ms-optionsetmetadataid": "761de883-acd7-f111-84ea-7c1e52408682",
+          "x-ms-isGlobal": true,
+          "x-ms-optionsetdisplayname": "Annual Value Range",
+          "x-ms-optionSetType": "Picklist"
+        },
+        "sams_revenueimpactbandname": {
+          "type": "string",
+          "title": "sams_revenueimpactbandname",
+          "x-ms-dataverse-attribute": "sams_revenueimpactbandname",
+          "x-ms-dataverse-type": "VirtualType",
+          "x-ms-schema-name": "sams_revenueimpactbandName",
           "x-ms-read-only": true
         },
         "sams_reviewedby": {
@@ -1052,6 +1211,106 @@
           "x-ms-schema-name": "sams_usersbandName",
           "x-ms-read-only": true
         },
+        "sams_validatedannualvalue": {
+          "type": "string",
+          "title": "Validated Annual Value",
+          "x-ms-dataverse-attribute": "sams_validatedannualvalue",
+          "x-ms-dataverse-type": "MoneyType",
+          "x-ms-schema-name": "sams_ValidatedAnnualValue"
+        },
+        "sams_validatedannualvalue_base": {
+          "type": "string",
+          "title": "Validated Annual Value (Base)",
+          "x-ms-dataverse-attribute": "sams_validatedannualvalue_base",
+          "x-ms-dataverse-type": "MoneyType",
+          "x-ms-schema-name": "sams_validatedannualvalue_Base",
+          "x-ms-read-only": true
+        },
+        "sams_valueconfidence": {
+          "type": "string",
+          "title": "Value Confidence",
+          "x-ms-dataverse-attribute": "sams_valueconfidence",
+          "x-ms-dataverse-type": "PicklistType",
+          "x-ms-schema-name": "sams_ValueConfidence",
+          "enum": [
+            "Low",
+            "Medium",
+            "High"
+          ],
+          "x-ms-enum-values": [
+            726410000,
+            726410001,
+            726410002
+          ],
+          "Color": [
+            null,
+            null,
+            null
+          ],
+          "x-ms-optionsetmetadataid": "33b72943-36b8-f111-aaae-7c1e52067fec",
+          "x-ms-isGlobal": true,
+          "x-ms-optionsetdisplayname": "Level",
+          "x-ms-optionSetType": "Picklist"
+        },
+        "sams_valueconfidencename": {
+          "type": "string",
+          "title": "sams_valueconfidencename",
+          "x-ms-dataverse-attribute": "sams_valueconfidencename",
+          "x-ms-dataverse-type": "VirtualType",
+          "x-ms-schema-name": "sams_valueconfidenceName",
+          "x-ms-read-only": true
+        },
+        "sams_valuedrivers": {
+          "type": "string",
+          "title": "Value Drivers",
+          "x-ms-dataverse-attribute": "sams_valuedrivers",
+          "x-ms-dataverse-type": "MultiSelectPicklistType",
+          "x-ms-schema-name": "sams_ValueDrivers",
+          "enum": [
+            "Time saved",
+            "Cost reduction",
+            "Revenue growth",
+            "Risk / compliance",
+            "Customer experience",
+            "Employee experience"
+          ],
+          "x-ms-enum-values": [
+            726410000,
+            726410001,
+            726410002,
+            726410003,
+            726410004,
+            726410005
+          ],
+          "Color": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "x-ms-optionsetmetadataid": "6ffa9d81-acd7-f111-84e8-7c1e52067fec",
+          "x-ms-isGlobal": true,
+          "x-ms-optionsetdisplayname": "Value Driver",
+          "x-ms-optionSetType": "Picklist"
+        },
+        "sams_valuedriversname": {
+          "type": "string",
+          "title": "sams_valuedriversname",
+          "x-ms-dataverse-attribute": "sams_valuedriversname",
+          "x-ms-dataverse-type": "VirtualType",
+          "x-ms-schema-name": "sams_valuedriversName",
+          "x-ms-read-only": true
+        },
+        "sams_valuenotes": {
+          "type": "string",
+          "title": "Value Notes",
+          "x-ms-dataverse-attribute": "sams_valuenotes",
+          "x-ms-dataverse-type": "MemoType",
+          "x-ms-schema-name": "sams_ValueNotes",
+          "maxLength": 4000
+        },
         "sams_valuescore": {
           "type": "string",
           "title": "Value Score",
@@ -1065,7 +1324,23 @@
           "x-ms-dataverse-attribute": "statecode",
           "x-ms-dataverse-type": "StateType",
           "x-ms-schema-name": "statecode",
-          "required": true
+          "required": true,
+          "enum": [
+            "Active",
+            "Inactive"
+          ],
+          "x-ms-enum-values": [
+            0,
+            1
+          ],
+          "Color": [
+            null,
+            null
+          ],
+          "x-ms-optionsetmetadataid": "bb013950-36b8-f111-aaae-7c1e52067fec",
+          "x-ms-isGlobal": false,
+          "x-ms-optionsetdisplayname": "Status",
+          "x-ms-optionSetType": "State"
         },
         "statecodename": {
           "type": "string",
@@ -1112,6 +1387,22 @@
           "x-ms-dataverse-attribute": "timezoneruleversionnumber",
           "x-ms-dataverse-type": "IntegerType",
           "x-ms-schema-name": "TimeZoneRuleVersionNumber"
+        },
+        "transactioncurrencyid": {
+          "type": "string",
+          "title": "Currency",
+          "x-ms-dataverse-attribute": "transactioncurrencyid",
+          "x-ms-dataverse-type": "LookupType",
+          "x-ms-schema-name": "TransactionCurrencyId"
+        },
+        "transactioncurrencyidname": {
+          "type": "string",
+          "title": "transactioncurrencyidname",
+          "x-ms-dataverse-attribute": "transactioncurrencyidname",
+          "x-ms-dataverse-type": "StringType",
+          "x-ms-schema-name": "TransactionCurrencyIdName",
+          "x-ms-read-only": true,
+          "maxLength": 100
         },
         "utcconversiontimezonecode": {
           "type": "string",

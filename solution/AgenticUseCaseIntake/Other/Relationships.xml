@@ -11,6 +11,7 @@
   <EntityRelationship Name="sams_UseCase_UseCaseSystem" />
   <EntityRelationship Name="team_sams_usecase" />
   <EntityRelationship Name="team_sams_usecasesystem" />
+  <EntityRelationship Name="TransactionCurrency_sams_UseCase" />
   <EntityRelationship Name="user_sams_usecase" />
   <EntityRelationship Name="user_sams_usecasesystem" />
 </EntityRelationships>

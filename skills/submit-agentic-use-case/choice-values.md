@@ -25,6 +25,13 @@ Generated from `scripts/schema_def.py`. Do not edit by hand.
 | `sams_copilotlicence` | Users Have M365 Copilot | choice `sams_copilotlicence` |  |
 | `sams_sensitivity` | Data Sensitivity | choice `sams_sensitivity` |  |
 | `sams_urgency` | Urgency | choice `sams_urgency` |  |
+| `sams_valuedrivers` | Value Drivers | multi-select choice `sams_valuedriver` |  |
+| `sams_costsavingsband` | Annual Cost Savings (range) | choice `sams_annualvalueband` |  |
+| `sams_revenueimpactband` | Annual Revenue Impact (range) | choice `sams_annualvalueband` |  |
+| `sams_estimatedannualvalue` | Estimated Annual Value | currency, whole number in the environment's base currency (send a plain number) |  |
+| `sams_valueconfidence` | Value Confidence | choice `sams_level` |  |
+| `sams_valuenotes` | Value Notes | text (max 4000) |  |
+| `sams_validatedannualvalue` | Validated Annual Value | currency, whole number in the environment's base currency (send a plain number) |  |
 | `sams_recommendedtool` | Recommended Tool | choice `sams_agentictool` |  |
 | `sams_alternativetool` | Alternative Tool | choice `sams_agentictool` |  |
 | `sams_rationale` | Rationale | text (max 10000) |  |
@@ -126,3 +133,11 @@ Generated from `scripts/schema_def.py`. Do not edit by hand.
 ### sams_yesnounknown (Yes No Unknown)
 
 `726410000` = Yes · `726410001` = No · `726410002` = Not sure
+
+### sams_valuedriver (Value Driver)
+
+`726410000` = Time saved · `726410001` = Cost reduction · `726410002` = Revenue growth · `726410003` = Risk / compliance · `726410004` = Customer experience · `726410005` = Employee experience
+
+### sams_annualvalueband (Annual Value Range)
+
+`726410000` = Under 10,000 · `726410001` = 10,000 to 50,000 · `726410002` = 50,000 to 250,000 · `726410003` = 250,000 to 1 million · `726410004` = Over 1 million · `726410005` = Not sure

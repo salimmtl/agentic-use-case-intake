@@ -23,6 +23,8 @@ def column_rows(table):
             t = f"{'multi-select ' if kind == 'multichoice' else ''}choice `{extra['set']}`"
         elif kind == "int":
             t = f"whole number {extra.get('min', 0)}–{extra.get('max')}"
+        elif kind == "money":
+            t = "currency, whole number in the environment's base currency (send a plain number)"
         elif kind in ("string", "email", "memo"):
             t = f"{'email' if kind == 'email' else 'text'} (max {extra.get('max', 320 if kind == 'email' else 100)})"
         elif kind == "bool":

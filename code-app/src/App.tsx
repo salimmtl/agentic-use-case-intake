@@ -110,7 +110,7 @@ export default function App() {
             <p>Intake portfolio</p>
           </div>
         </div>
-        <span className="brandrule" aria-hidden="true" />
+        <p className="navLabel">Workspace</p>
         <nav>
           <button
             className={area === 'reviewer' ? 'nav active' : 'nav'}
@@ -128,30 +128,34 @@ export default function App() {
           </button>
         </nav>
         {area === 'reviewer' ? (
-          <nav>
-            <button
-              className={view === 'overview' ? 'nav active' : 'nav'}
-              type="button"
-              onClick={() => setView('overview')}
-            >
-              Overview
-            </button>
-            <button
-              className={view === 'matrix' ? 'nav active' : 'nav'}
-              type="button"
-              onClick={() => setView('matrix')}
-            >
-              Portfolio matrix
-            </button>
-            <button
-              className={view === 'inbox' ? 'nav active' : 'nav'}
-              type="button"
-              onClick={() => setView('inbox')}
-            >
-              Inbox
-            </button>
-          </nav>
+          <>
+            <p className="navLabel">Review</p>
+            <nav>
+              <button
+                className={view === 'overview' ? 'nav active' : 'nav'}
+                type="button"
+                onClick={() => setView('overview')}
+              >
+                Overview
+              </button>
+              <button
+                className={view === 'matrix' ? 'nav active' : 'nav'}
+                type="button"
+                onClick={() => setView('matrix')}
+              >
+                Portfolio matrix
+              </button>
+              <button
+                className={view === 'inbox' ? 'nav active' : 'nav'}
+                type="button"
+                onClick={() => setView('inbox')}
+              >
+                Inbox
+              </button>
+            </nav>
+          </>
         ) : null}
+        <p className="navLabel">Settings</p>
         <button className="nav" type="button" onClick={() => void refresh()}>
           <IconRefresh size={16} />
           Refresh

@@ -40,6 +40,17 @@ const USECASE_SELECT = [
   'sams_valuescore',
   'sams_feasibilityscore',
   'sams_priorityscore',
+  'sams_valuedrivers',
+  'sams_costsavingsband',
+  'sams_revenueimpactband',
+  'sams_estimatedannualvalue',
+  'sams_estimatedannualvalue_base',
+  'sams_validatedannualvalue',
+  'sams_validatedannualvalue_base',
+  'sams_valueconfidence',
+  'sams_valuenotes',
+  '_transactioncurrencyid_value',
+  'exchangerate',
   'sams_rubricversion',
   'sams_status',
   'sams_reviewedby',
@@ -83,6 +94,8 @@ export interface ReviewUpdate {
   finalTool?: number;
   reviewerNotes?: string;
   infoNeeded?: string;
+  /** Validated annual value in the record's currency; null clears it, undefined leaves it unchanged. */
+  validatedAnnualValue?: number | null;
   reviewerEmail: string;
 }
 
@@ -102,6 +115,10 @@ export async function saveReview(useCase: UseCaseRecord, update: ReviewUpdate): 
     sams_reviewernotes: update.reviewerNotes ?? '',
     sams_infoneeded: update.infoNeeded ?? '',
   };
+
+  if (update.validatedAnnualValue !== undefined) {
+    fields.sams_validatedannualvalue = update.validatedAnnualValue;
+  }
 
   if (update.status !== useCase.status && decisionStatuses.includes(update.status as never)) {
     fields.sams_decisiondate = localDateOnly();

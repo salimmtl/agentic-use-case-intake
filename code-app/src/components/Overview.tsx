@@ -12,9 +12,14 @@ import {
   STATUS_OPTIONS,
   Status,
   TOOL_LABELS,
+  VALUE_DRIVER_LABELS,
+  VALUE_DRIVER_OPTIONS,
+  annualValueBase,
+  baseCurrencyCode,
   labelFor,
   type UseCaseRecord,
 } from '../domain';
+import { formatMoney, formatMoneyFull } from './viewUtils';
 
 export function Overview({
   records,
@@ -44,18 +49,34 @@ export function Overview({
   const recent = [...records]
     .sort((a, b) => (b.createdOn ?? '').localeCompare(a.createdOn ?? ''))
     .slice(0, 6);
+  const active = records.filter((record) => record.status !== Status.Declined);
+  const totalValue = active.reduce((sum, record) => sum + (annualValueBase(record) ?? 0), 0);
+  const valuedCount = active.filter((record) => annualValueBase(record) !== null).length;
+  const baseCurrency = baseCurrencyCode(records);
+  const hoursPerYear = active.reduce((sum, record) => sum + (record.hoursSavedPerMonth ?? 0) * 12, 0);
+  const driverData = VALUE_DRIVER_OPTIONS.map((driver) => ({
+    label: VALUE_DRIVER_LABELS[driver],
+    count: records.filter((record) => record.valueDrivers.includes(driver)).length,
+  }))
+    .filter((item) => item.count > 0)
+    .sort((a, b) => b.count - a.count);
 
   return (
     <div className="stack">
-      <section className="hero">
+      <header className="pageHeader">
         <div>
-          <p className="eyebrow">Reviewer workspace</p>
-          <h2>Understand what people are asking for and prioritize the right agentic work.</h2>
+          <h2>Portfolio overview</h2>
+          <p className="muted">Agentic use case submissions, recommendations and review status.</p>
         </div>
-        <button className="btn primary" type="button" onClick={showMatrix}>
-          Open matrix
-        </button>
-      </section>
+        <div className="pageHeader__actions">
+          <button className="btn secondary" type="button" onClick={showInbox}>
+            Open inbox
+          </button>
+          <button className="btn primary" type="button" onClick={showMatrix}>
+            Portfolio matrix
+          </button>
+        </div>
+      </header>
 
       <section className="kpis">
         <Kpi label="Total" value={records.length} />
@@ -88,6 +109,17 @@ export function Overview({
           label="High credit band"
           value={records.filter((record) => record.creditBand === CreditBand.High).length}
         />
+        <Kpi
+          label="Estimated annual value"
+          value={formatMoney(totalValue, baseCurrency)}
+          title={formatMoneyFull(totalValue, baseCurrency)}
+          hint={`${valuedCount} ${valuedCount === 1 ? 'idea' : 'ideas'} valued, excl. declined${baseCurrency ? '' : ' · base currency'}`}
+        />
+        <Kpi
+          label="Hours saved / year"
+          value={hoursPerYear.toLocaleString()}
+          hint="Hours per month × 12, excl. declined"
+        />
       </section>
 
       <section className="grid">
@@ -101,8 +133,9 @@ export function Overview({
           title="By audience"
           data={group(records, (record) => labelFor(AUDIENCE_LABELS, record.audience, 'Not specified'))}
         />
+        <Bars title="By value driver" data={driverData} />
         <Bars title="Top target systems" data={systems} />
-        <section className="panel chart">
+        <section className="panel chart chart--wide">
           <h3>Submissions per week</h3>
           <div className="trend">
             {trend(records).map((week) => (

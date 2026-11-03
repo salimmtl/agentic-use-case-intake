@@ -20,7 +20,8 @@ Saves a confirmed agentic use case to Dataverse with the Dataverse MCP server.
 | Problem statement | yes | The user's own words, lightly cleaned up |
 | Desired outcome | yes | |
 | Profile answers | recommended | Audience, number of users, frequency, data sources, capabilities, predictability, document heavy, usage channel, M365 Copilot licence, sensitivity, urgency. Use the "Not sure" option when the user doesn't know. |
-| Assessment | yes | Recommended tool, alternative tool, rationale, credit band, estimated monthly credits, credit drivers, complexity, confidence, assumptions, value score, feasibility score |
+| Value | recommended | Value drivers, hours saved per month, annual cost savings range, annual revenue impact range (the submitter's rough answers). Use the "Not sure" range when the user doesn't know. |
+| Assessment | yes | Recommended tool, alternative tool, rationale, credit band, estimated monthly credits, credit drivers, complexity, confidence, assumptions, value score, feasibility score, estimated annual value, value confidence, value notes |
 | Target systems | optional | A list of {name, system type, access, known connector} |
 | Conversation summary | yes | 5–10 lines summarizing the interview |
 | Conversation ID | optional | The conversation identifier, if available |
@@ -32,6 +33,7 @@ Saves a confirmed agentic use case to Dataverse with the Dataverse MCP server.
    - Each choice value exists in `choice-values.md` for that column's choice set.
    - Value and feasibility scores are whole numbers from 1 to 5. Priority score = value × feasibility.
    - Estimated monthly credits is a whole number ≥ 0 (use 0 when the band is Included).
+   - Estimated annual value is a whole number ≥ 0 in the environment's base currency (0 when nothing was quantified). Never set `sams_validatedannualvalue`: it belongs to the reviewers.
    - Text fits the max lengths. Shorten it if needed, never fail on length.
    - If anything required is missing, ask the user for it. Don't invent values.
 
@@ -64,6 +66,12 @@ Saves a confirmed agentic use case to Dataverse with the Dataverse MCP server.
      "sams_copilotlicence": 726410002,
      "sams_sensitivity": 726410002,
      "sams_urgency": 726410002,
+     "sams_valuedrivers": "726410000,726410001",
+     "sams_costsavingsband": 726410005,
+     "sams_revenueimpactband": 726410005,
+     "sams_estimatedannualvalue": 72000,
+     "sams_valueconfidence": 726410001,
+     "sams_valuenotes": "- 120 h/month × 12 × 50 ≈ 72,000/year\n- Blended hourly cost 50 (planning assumption)\n- Indicative estimate. To be validated by the CoE.",
      "sams_recommendedtool": 726410004,
      "sams_alternativetool": 726410003,
      "sams_rationale": "- ...\n- ...",
@@ -76,7 +84,7 @@ Saves a confirmed agentic use case to Dataverse with the Dataverse MCP server.
      "sams_valuescore": 4,
      "sams_feasibilityscore": 3,
      "sams_priorityscore": 12,
-     "sams_rubricversion": "2026.09-v1",
+     "sams_rubricversion": "2026.11-v2",
      "sams_status": 726410001,
      "sams_conversationsummary": "...",
      "sams_conversationid": "..."
@@ -84,11 +92,12 @@ Saves a confirmed agentic use case to Dataverse with the Dataverse MCP server.
    ```
    Formatting rules:
    - **Single choice** is an integer.
-   - **Multi-select choice** (`sams_datasources`, `sams_capabilities`) is a comma-separated string of integers with no spaces.
+   - **Multi-select choice** (`sams_datasources`, `sams_capabilities`, `sams_valuedrivers`) is a comma-separated string of integers with no spaces.
+   - **Currency** (`sams_estimatedannualvalue`) is a plain number. Don't send a currency; Dataverse applies the default currency.
    - **Yes/no** is `true` or `false`.
    - **Status** is always `726410001` (Submitted).
    - Omit optional columns you have no value for. Never send `sams_usecasenumber`, because Dataverse generates it.
-   - Rationale, credit drivers and assumptions are markdown bullets separated by `\n`.
+   - Rationale, credit drivers, assumptions and value notes are markdown bullets separated by `\n`.
 
    The tool returns `Created record with ID <guid>`. Keep that GUID.
 
@@ -110,7 +119,7 @@ Saves a confirmed agentic use case to Dataverse with the Dataverse MCP server.
    When unsure, use `Other` (726410007) as the system type, and `Not sure` for access (726410003) and known connector (726410002).
    You can create all systems in **one** `create_record` call by passing them as an `items` array (max 25). Check the per-record results for failures.
 
-6. **Confirm to the user.** Give the use case ID (for example **AUC-00042**), the title, the recommended tool and credit band, and say it's now **Submitted** for review by the CoE team. Mention they can ask "What's the status of AUC-00042?" at any time.
+6. **Confirm to the user.** Give the use case ID (for example **AUC-00042**), the title, the recommended tool, the estimated annual value and the credit band, and say it's now **Submitted** for review by the CoE team. Mention they can ask "What's the status of AUC-00042?" at any time.
 
 ## Output
 - Success: the use case ID, the GUID, and the number of systems saved.

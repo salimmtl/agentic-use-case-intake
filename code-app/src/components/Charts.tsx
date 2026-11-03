@@ -8,7 +8,7 @@ export function Bars({ title, data }: { title: string; data: { label: string; co
         <div className="bars">
           {data.slice(0, 8).map((item) => (
             <div className="bar" key={item.label}>
-              <span>{item.label}</span>
+              <span title={item.label}>{item.label}</span>
               <i>
                 <b style={{ width: `${Math.max(8, (item.count / max) * 100)}%` }} />
               </i>

@@ -15,6 +15,7 @@
           <cell name="sams_status" width="110" />
           <cell name="sams_recommendedtool" width="220" />
           <cell name="sams_creditband" width="110" />
+          <cell name="sams_estimatedannualvalue" width="130" />
           <cell name="sams_audience" width="140" />
           <cell name="sams_usersband" width="120" />
           <cell name="sams_priorityscore" width="90" />
@@ -32,6 +33,7 @@
           <attribute name="sams_status" />
           <attribute name="sams_recommendedtool" />
           <attribute name="sams_creditband" />
+          <attribute name="sams_estimatedannualvalue" />
           <attribute name="sams_audience" />
           <attribute name="sams_usersband" />
           <attribute name="sams_priorityscore" />

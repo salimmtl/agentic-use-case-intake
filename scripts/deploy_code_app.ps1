@@ -41,6 +41,14 @@ try {
     if ($LASTEXITCODE -ne 0) { throw "npm run build failed with exit code $LASTEXITCODE" }
 
     $env:TERM = "dumb"
+    # Guard: the active PAC profile must point at the app's environment (profiles are shared across sessions).
+    $targetEnvironmentId = (Get-Content .\power.config.json -Raw | ConvertFrom-Json).environmentId
+    $who = pac org who 2>&1 | Out-String
+    $activeEnvironmentId = if ($who -match "Environment ID:\s*(\S+)") { $Matches[1] } else { "" }
+    if ($targetEnvironmentId -and $activeEnvironmentId -ne $targetEnvironmentId) {
+        throw "Active PAC environment ($activeEnvironmentId) is not the app's environment ($targetEnvironmentId). Run 'pac auth list' and 'pac auth select --index <n>' first."
+    }
+
     pac code push -s $SolutionName
     if ($LASTEXITCODE -ne 0) { throw "pac code push failed with exit code $LASTEXITCODE" }
 

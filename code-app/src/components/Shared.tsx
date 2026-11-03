@@ -1,15 +1,24 @@
 import type { CSSProperties } from 'react';
 import {
   CREDIT_COLORS,
+  DATA_COLORS,
   CREDIT_LABELS,
   STATUS_COLORS,
   STATUS_LABELS,
   TOOL_COLORS,
   TOOL_LABELS,
+  annualValue,
   labelFor,
   type UseCaseRecord,
 } from '../domain';
-import { formatDate, type FilterValue } from './viewUtils';
+import { formatDate, formatMoney, formatMoneyFull, type FilterValue } from './viewUtils';
+
+function valueTitle(record: UseCaseRecord): string {
+  const value = annualValue(record);
+  if (value === null) return 'No value estimate yet';
+  const source = record.validatedAnnualValue !== null ? 'Validated by CoE' : 'Agent estimate';
+  return `${source}: ${formatMoneyFull(value, record.currencyCode)} per year`;
+}
 
 function chipStyle(color: string): CSSProperties {
   return { '--chip-color': color } as CSSProperties;
@@ -27,7 +36,7 @@ export function StatusPill({ status }: { status: number | null }) {
   return (
     <Pill
       label={labelFor(STATUS_LABELS, status)}
-      color={status === null ? '#737373' : STATUS_COLORS[status]}
+      color={status === null ? DATA_COLORS.grey : STATUS_COLORS[status]}
     />
   );
 }
@@ -37,7 +46,7 @@ export function ToolBadge({ tool }: { tool: number | null }) {
     <Pill
       strong
       label={labelFor(TOOL_LABELS, tool, 'Recommendation pending')}
-      color={tool === null ? '#737373' : TOOL_COLORS[tool]}
+      color={tool === null ? DATA_COLORS.grey : TOOL_COLORS[tool]}
     />
   );
 }
@@ -46,7 +55,7 @@ export function CreditPill({ credit }: { credit: number | null }) {
   return (
     <Pill
       label={labelFor(CREDIT_LABELS, credit)}
-      color={credit === null ? '#737373' : CREDIT_COLORS[credit]}
+      color={credit === null ? DATA_COLORS.grey : CREDIT_COLORS[credit]}
     />
   );
 }
@@ -60,11 +69,21 @@ export function Empty({ title, hint }: { title: string; hint?: string }) {
   );
 }
 
-export function Kpi({ label, value, hint }: { label: string; value: string | number; hint?: string }) {
+export function Kpi({
+  label,
+  value,
+  hint,
+  title,
+}: {
+  label: string;
+  value: string | number;
+  hint?: string;
+  title?: string;
+}) {
   return (
     <article className="kpi">
       <p>{label}</p>
-      <strong>{value}</strong>
+      <strong title={title}>{value}</strong>
       {hint ? <span>{hint}</span> : null}
     </article>
   );
@@ -116,6 +135,9 @@ export function UseCaseList({
         <span role="columnheader">Status</span>
         <span role="columnheader">Recommended tool</span>
         <span role="columnheader">Credit band</span>
+        <span role="columnheader" className="ucList__num">
+          Est. value
+        </span>
         <span role="columnheader">Submitted</span>
       </div>
       {records.map((record) => (
@@ -142,6 +164,9 @@ export function UseCaseList({
           </span>
           <span role="cell" data-label="Credit">
             <CreditPill credit={record.creditBand} />
+          </span>
+          <span className="ucRow__value" role="cell" data-label="Value" title={valueTitle(record)}>
+            {formatMoney(annualValue(record), record.currencyCode)}
           </span>
           <span className="ucRow__date" role="cell">
             {formatDate(record.createdOn)}
@@ -176,6 +201,10 @@ export function Cards({
           <span className="badges">
             <ToolBadge tool={record.recommendedTool} />
             <CreditPill credit={record.creditBand} />
+          </span>
+          <span className="cardValue" title={valueTitle(record)}>
+            <span>Est. annual value</span>
+            <b>{formatMoney(annualValue(record), record.currencyCode)}</b>
           </span>
         </button>
       ))}

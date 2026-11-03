@@ -18,6 +18,14 @@ export const Sams_usecasessams_audience = {
   726410002: 'Both',
 } as const;
 export type Sams_usecasessams_audience = keyof typeof Sams_usecasessams_audience;
+export const Sams_usecasessams_capabilities = {
+  726410000: 'Answerquestions',
+  726410001: 'Draftorsummarizecontent',
+  726410002: 'Takeactionsinsystems',
+  726410003: 'Runonitsownwhensomethinghappens',
+  726410004: 'Workthroughmulti_steptaskswithjudgment',
+} as const;
+export type Sams_usecasessams_capabilities = keyof typeof Sams_usecasessams_capabilities;
 export const Sams_usecasessams_complexity = {
   726410000: 'Low',
   726410001: 'Medium',
@@ -37,6 +45,15 @@ export const Sams_usecasessams_copilotlicence = {
   726410003: 'Notsure',
 } as const;
 export type Sams_usecasessams_copilotlicence = keyof typeof Sams_usecasessams_copilotlicence;
+export const Sams_usecasessams_costsavingsband = {
+  726410000: 'Under10_000',
+  726410001: '_10_000to50_000',
+  726410002: '_50_000to250_000',
+  726410003: '_250_000to1million',
+  726410004: 'Over1million',
+  726410005: 'Notsure',
+} as const;
+export type Sams_usecasessams_costsavingsband = keyof typeof Sams_usecasessams_costsavingsband;
 export const Sams_usecasessams_creditband = {
   726410000: 'Included_about0_',
   726410001: 'Low',
@@ -44,6 +61,14 @@ export const Sams_usecasessams_creditband = {
   726410003: 'High',
 } as const;
 export type Sams_usecasessams_creditband = keyof typeof Sams_usecasessams_creditband;
+export const Sams_usecasessams_datasources = {
+  726410000: 'Publicweb',
+  726410001: 'DocumentsandSharePoint',
+  726410002: 'Email_Teamsandcalendar',
+  726410003: 'Businesssystems_CRM_ERP_ticketing____',
+  726410004: 'Noneornotsure',
+} as const;
+export type Sams_usecasessams_datasources = keyof typeof Sams_usecasessams_datasources;
 export const Sams_usecasessams_finaltool = {
   726410000: 'Microsoft365Copilot',
   726410001: 'CopilotCowork',
@@ -71,6 +96,15 @@ export const Sams_usecasessams_recommendedtool = {
   726410006: 'Noagentneeded_PowerAutomate_workflow',
 } as const;
 export type Sams_usecasessams_recommendedtool = keyof typeof Sams_usecasessams_recommendedtool;
+export const Sams_usecasessams_revenueimpactband = {
+  726410000: 'Under10_000',
+  726410001: '_10_000to50_000',
+  726410002: '_50_000to250_000',
+  726410003: '_250_000to1million',
+  726410004: 'Over1million',
+  726410005: 'Notsure',
+} as const;
+export type Sams_usecasessams_revenueimpactband = keyof typeof Sams_usecasessams_revenueimpactband;
 export const Sams_usecasessams_sensitivity = {
   726410000: 'Nosensitivedata',
   726410001: 'Personalinformation',
@@ -121,6 +155,26 @@ export const Sams_usecasessams_usersband = {
   726410004: 'Notsure',
 } as const;
 export type Sams_usecasessams_usersband = keyof typeof Sams_usecasessams_usersband;
+export const Sams_usecasessams_valueconfidence = {
+  726410000: 'Low',
+  726410001: 'Medium',
+  726410002: 'High',
+} as const;
+export type Sams_usecasessams_valueconfidence = keyof typeof Sams_usecasessams_valueconfidence;
+export const Sams_usecasessams_valuedrivers = {
+  726410000: 'Timesaved',
+  726410001: 'Costreduction',
+  726410002: 'Revenuegrowth',
+  726410003: 'Risk_compliance',
+  726410004: 'Customerexperience',
+  726410005: 'Employeeexperience',
+} as const;
+export type Sams_usecasessams_valuedrivers = keyof typeof Sams_usecasessams_valuedrivers;
+export const Sams_usecasesstatecode = {
+  0: 'Active',
+  1: 'Inactive',
+} as const;
+export type Sams_usecasesstatecode = keyof typeof Sams_usecasesstatecode;
 export const Sams_usecasesstatuscode = {
   1: 'Active',
   2: 'Inactive',
@@ -135,19 +189,21 @@ export interface Sams_usecasesBase {
   sams_alternativetool?: Sams_usecasessams_alternativetool;
   sams_assumptions?: string;
   sams_audience?: Sams_usecasessams_audience;
-  sams_capabilities?: string;
+  sams_capabilities?: Sams_usecasessams_capabilities;
   sams_complexity?: Sams_usecasessams_complexity;
   sams_confidence?: Sams_usecasessams_confidence;
   sams_conversationid?: string;
   sams_conversationsummary?: string;
   sams_copilotlicence?: Sams_usecasessams_copilotlicence;
+  sams_costsavingsband?: Sams_usecasessams_costsavingsband;
   sams_creditband?: Sams_usecasessams_creditband;
   sams_creditdrivers?: string;
   sams_currentprocess?: string;
-  sams_datasources?: string;
+  sams_datasources?: Sams_usecasessams_datasources;
   sams_decisiondate?: string;
   sams_desiredoutcome?: string;
   sams_documentheavy?: boolean;
+  sams_estimatedannualvalue?: number;
   sams_estimatedmonthlycredits?: number;
   sams_examplerequest?: string;
   sams_feasibilityscore?: number;
@@ -160,6 +216,7 @@ export interface Sams_usecasesBase {
   sams_problemstatement?: string;
   sams_rationale?: string;
   sams_recommendedtool?: Sams_usecasessams_recommendedtool;
+  sams_revenueimpactband?: Sams_usecasessams_revenueimpactband;
   sams_reviewedby?: string;
   sams_reviewernotes?: string;
   sams_rubricversion?: string;
@@ -172,10 +229,15 @@ export interface Sams_usecasesBase {
   sams_usecaseid: string;
   sams_usecasenumber?: string;
   sams_usersband?: Sams_usecasessams_usersband;
+  sams_validatedannualvalue?: number;
+  sams_valueconfidence?: Sams_usecasessams_valueconfidence;
+  sams_valuedrivers?: Sams_usecasessams_valuedrivers;
+  sams_valuenotes?: string;
   sams_valuescore?: number;
-  statecode: string;
+  statecode: Sams_usecasesstatecode;
   statuscode?: Sams_usecasesstatuscode;
   timezoneruleversionnumber?: number;
+  'TransactionCurrencyId@odata.bind'?: string;
   utcconversiontimezonecode?: number;
 }
 
@@ -185,6 +247,7 @@ export interface Sams_usecases extends Sams_usecasesBase {
   createdon?: string;
   createdonbehalfbyname?: string;
   createdonbehalfbyyominame: string;
+  exchangerate?: number;
   modifiedbyname?: string;
   modifiedbyyominame: string;
   modifiedon?: string;
@@ -199,20 +262,27 @@ export interface Sams_usecases extends Sams_usecasesBase {
   sams_complexityname?: string;
   sams_confidencename?: string;
   sams_copilotlicencename?: string;
+  sams_costsavingsbandname?: string;
   sams_creditbandname?: string;
   sams_datasourcesname?: string;
   sams_documentheavyname?: string;
+  sams_estimatedannualvalue_base?: number;
   sams_finaltoolname?: string;
   sams_predictabilityname?: string;
   sams_recommendedtoolname?: string;
+  sams_revenueimpactbandname?: string;
   sams_sensitivityname?: string;
   sams_statusname?: string;
   sams_urgencyname?: string;
   sams_usagechannelname?: string;
   sams_usagefrequencyname?: string;
   sams_usersbandname?: string;
+  sams_validatedannualvalue_base?: number;
+  sams_valueconfidencename?: string;
+  sams_valuedriversname?: string;
   statecodename?: string;
   statuscodename?: string;
+  transactioncurrencyidname?: string;
   versionnumber?: number;
   createdby?: object;
   _createdby_value?: string;
@@ -228,4 +298,6 @@ export interface Sams_usecases extends Sams_usecasesBase {
   _owningteam_value?: string;
   owninguser?: object;
   _owninguser_value?: string;
+  transactioncurrencyid?: object;
+  _transactioncurrencyid_value?: string;
 }

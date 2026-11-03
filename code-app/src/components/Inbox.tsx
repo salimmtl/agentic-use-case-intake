@@ -10,8 +10,33 @@ import {
   STATUS_OPTIONS,
   TOOL_LABELS,
   TOOL_OPTIONS,
+  annualValueBase,
   type UseCaseRecord,
 } from '../domain';
+
+type SortKey = 'newest' | 'value' | 'priority';
+
+const SORT_OPTIONS: { key: SortKey; label: string }[] = [
+  { key: 'newest', label: 'Newest' },
+  { key: 'value', label: 'Highest value' },
+  { key: 'priority', label: 'Highest priority' },
+];
+
+function newestFirst(a: UseCaseRecord, b: UseCaseRecord) {
+  return (b.createdOn ?? '').localeCompare(a.createdOn ?? '');
+}
+
+/** Descending by a numeric key, empty values last, newest first on ties. */
+function highestFirst(key: (record: UseCaseRecord) => number | null) {
+  return (a: UseCaseRecord, b: UseCaseRecord) =>
+    (key(b) ?? -Infinity) - (key(a) ?? -Infinity) || newestFirst(a, b);
+}
+
+const SORTERS: Record<SortKey, (a: UseCaseRecord, b: UseCaseRecord) => number> = {
+  newest: newestFirst,
+  value: highestFirst(annualValueBase),
+  priority: highestFirst((record) => record.priorityScore),
+};
 
 export function Inbox({
   records,
@@ -25,6 +50,7 @@ export function Inbox({
   const [tool, setTool] = useState<FilterValue>('all');
   const [credit, setCredit] = useState<FilterValue>('all');
   const [audience, setAudience] = useState<FilterValue>('all');
+  const [sort, setSort] = useState<SortKey>('newest');
 
   const filtered = useMemo(
     () =>
@@ -41,8 +67,8 @@ export function Inbox({
         .filter((record) => tool === 'all' || record.recommendedTool === tool)
         .filter((record) => credit === 'all' || record.creditBand === credit)
         .filter((record) => audience === 'all' || record.audience === audience)
-        .sort((a, b) => (b.createdOn ?? '').localeCompare(a.createdOn ?? '')),
-    [audience, credit, query, records, status, tool],
+        .sort(SORTERS[sort]),
+    [audience, credit, query, records, sort, status, tool],
   );
 
   const filtersActive =
@@ -95,11 +121,23 @@ export function Inbox({
         <span className="muted">
           Showing <b>{filtered.length}</b> of {records.length} ideas
         </span>
-        {filtersActive ? (
-          <button className="btn ghost" type="button" onClick={clearFilters}>
-            Clear filters
-          </button>
-        ) : null}
+        <div className="listToolbar__actions">
+          {filtersActive ? (
+            <button className="btn ghost" type="button" onClick={clearFilters}>
+              Clear filters
+            </button>
+          ) : null}
+          <label className="inlineSelect">
+            <span>Sort by</span>
+            <select value={sort} onChange={(event) => setSort(event.target.value as SortKey)}>
+              {SORT_OPTIONS.map((option) => (
+                <option key={option.key} value={option.key}>
+                  {option.label}
+                </option>
+              ))}
+            </select>
+          </label>
+        </div>
       </div>
       {filtered.length ? (
         <UseCaseList records={filtered} open={open} />

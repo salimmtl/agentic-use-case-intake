@@ -1,6 +1,6 @@
 # Tool selection rubric
 
-Rubric version: **2026.09-v1**. Source: the "Which agentic tool should I use?" guide (Microsoft Learn guidance, July–August 2026). Microsoft Scout is intentionally out of scope.
+Rubric version: **2026.11-v2**. Source: the "Which agentic tool should I use?" guide (Microsoft Learn guidance, July–August 2026). Microsoft Scout is intentionally out of scope.
 
 Use this rubric to recommend **one primary tool** and **one alternative** for an agentic use case. Always explain the choice in plain business language.
 
@@ -51,7 +51,8 @@ The alternative is the **next-best fit** on the flow. It is usually one step sim
 - **High**: 3+ systems, write access to business systems, varies a lot, regulated data, or product-scale.
 
 ## Scores
-- **Value score (1–5)** comes from reach and frequency, adjusted by hours saved: 1 = few users occasionally · 3 = hundreds of users weekly, or clear time savings · 5 = thousands of users daily, or major time savings.
+- **Value score (1–5)** comes from the estimated annual value. See the value estimation rubric (bands,
+  fallback to reach and frequency when nothing is quantified, and the qualitative uplift).
 - **Feasibility score (1–5)** is the inverse of complexity, adjusted for data readiness and known connectors: 5 = low complexity and known connectors · 1 = high complexity and unknown systems.
 - **Priority score** = value × feasibility (1–25).
 
