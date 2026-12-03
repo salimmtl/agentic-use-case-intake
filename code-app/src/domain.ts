@@ -20,9 +20,10 @@ export const AgenticTool = {
   CopilotCowork: 726410001,
   AgentBuilder: 726410002,
   CopilotStudioStandard: 726410003,
-  CopilotStudioGitHub: 726410004,
+  CopilotStudioMicrosoft: 726410004,
   MicrosoftFoundry: 726410005,
   PowerAutomate: 726410006,
+  CopilotStudioCustomerConversation: 726410007,
 } as const;
 export type AgenticToolValue = (typeof AgenticTool)[keyof typeof AgenticTool];
 
@@ -76,6 +77,7 @@ export const Capability = {
   TakeActions: 726410002,
   RunAutonomously: 726410003,
   MultiStepJudgment: 726410004,
+  HandOffToPerson: 726410005,
 } as const;
 
 export const Predictability = {
@@ -91,6 +93,7 @@ export const UsageChannel = {
   PublicWebsite: 726410002,
   OwnAppOrPortal: 726410003,
   NotSure: 726410004,
+  PhoneOrVoice: 726410005,
 } as const;
 
 export const CopilotLicence = {
@@ -158,6 +161,23 @@ export const AnnualValueBand = {
   NotSure: 726410005,
 } as const;
 
+// Solution shape: the app and data store around the agent (choices sams_appplatform, sams_datastore).
+export const AppPlatform = {
+  PowerApps: 726410000,
+  CopilotStudioApp: 726410001,
+  PowerPages: 726410002,
+  NoApp: 726410003,
+  CoeToDefine: 726410004,
+} as const;
+
+export const DataStore = {
+  Dataverse: 726410000,
+  ExistingSystem: 726410001,
+  SharePointList: 726410002,
+  NoStore: 726410003,
+  CoeToDefine: 726410004,
+} as const;
+
 export const STATUS_LABELS: Record<number, string> = {
   [Status.Draft]: 'Draft',
   [Status.Submitted]: 'Submitted',
@@ -174,9 +194,26 @@ export const TOOL_LABELS: Record<number, string> = {
   [AgenticTool.CopilotCowork]: 'Copilot Cowork',
   [AgenticTool.AgentBuilder]: 'Agent Builder (declarative agent)',
   [AgenticTool.CopilotStudioStandard]: 'Copilot Studio — Standard harness',
-  [AgenticTool.CopilotStudioGitHub]: 'Copilot Studio — GitHub Copilot harness',
+  [AgenticTool.CopilotStudioMicrosoft]: 'Copilot Studio — Microsoft Copilot harness',
   [AgenticTool.MicrosoftFoundry]: 'Microsoft Foundry',
   [AgenticTool.PowerAutomate]: 'No agent needed — Power Automate / workflow',
+  [AgenticTool.CopilotStudioCustomerConversation]: 'Copilot Studio — Customer Conversation harness',
+};
+
+export const APP_PLATFORM_LABELS: Record<number, string> = {
+  [AppPlatform.PowerApps]: 'Power Apps (canvas, model-driven or code app)',
+  [AppPlatform.CopilotStudioApp]: 'Copilot Studio app (Copilot Managed Runtime)',
+  [AppPlatform.PowerPages]: 'Power Pages (external users)',
+  [AppPlatform.NoApp]: 'No app needed',
+  [AppPlatform.CoeToDefine]: 'CoE to define',
+};
+
+export const DATA_STORE_LABELS: Record<number, string> = {
+  [DataStore.Dataverse]: 'Dataverse',
+  [DataStore.ExistingSystem]: 'Existing system of record (no new store)',
+  [DataStore.SharePointList]: 'SharePoint list',
+  [DataStore.NoStore]: 'No data store needed',
+  [DataStore.CoeToDefine]: 'CoE to define',
 };
 
 export const CREDIT_LABELS: Record<number, string> = {
@@ -228,6 +265,7 @@ export const CAPABILITY_LABELS: Record<number, string> = {
   [Capability.TakeActions]: 'Take actions in systems',
   [Capability.RunAutonomously]: 'Run on its own when something happens',
   [Capability.MultiStepJudgment]: 'Multi-step tasks with judgment',
+  [Capability.HandOffToPerson]: 'Hand off to a person when needed',
 };
 
 export const PREDICTABILITY_LABELS: Record<number, string> = {
@@ -243,6 +281,7 @@ export const CHANNEL_LABELS: Record<number, string> = {
   [UsageChannel.PublicWebsite]: 'Public website',
   [UsageChannel.OwnAppOrPortal]: 'Our own app or portal',
   [UsageChannel.NotSure]: 'Not sure',
+  [UsageChannel.PhoneOrVoice]: 'Phone or voice',
 };
 
 export const LICENCE_LABELS: Record<number, string> = {
@@ -325,6 +364,8 @@ export const STATUS_OPTIONS = STATUS_ORDER;
 export const CREDIT_OPTIONS = Object.values(CreditBand);
 export const AUDIENCE_OPTIONS = Object.values(Audience);
 export const VALUE_DRIVER_OPTIONS = Object.values(ValueDriver);
+export const APP_PLATFORM_OPTIONS = Object.values(AppPlatform);
+export const DATA_STORE_OPTIONS = Object.values(DataStore);
 
 // Muted business palette for data (status, bands, tools). The four Microsoft logo colours are kept
 // for the logo only, never for data.
@@ -364,9 +405,10 @@ export const TOOL_COLORS: Record<number, string> = {
   [AgenticTool.CopilotCowork]: DATA_COLORS.purple,
   [AgenticTool.AgentBuilder]: DATA_COLORS.teal,
   [AgenticTool.CopilotStudioStandard]: DATA_COLORS.navy,
-  [AgenticTool.CopilotStudioGitHub]: DATA_COLORS.orange,
+  [AgenticTool.CopilotStudioMicrosoft]: DATA_COLORS.orange,
   [AgenticTool.MicrosoftFoundry]: DATA_COLORS.darkGreen,
   [AgenticTool.PowerAutomate]: DATA_COLORS.grey,
+  [AgenticTool.CopilotStudioCustomerConversation]: DATA_COLORS.amber,
 };
 
 export const DEFAULT_TOOL_GUIDE_URL =
@@ -415,6 +457,11 @@ export interface UseCaseRecord {
   complexity: number | null;
   confidence: number | null;
   assumptions: string | null;
+  needsApp: number | null;
+  recommendedAppPlatform: number | null;
+  needsNewDataStore: number | null;
+  recommendedDataStore: number | null;
+  solutionShapeRationale: string | null;
   valueScore: number | null;
   feasibilityScore: number | null;
   priorityScore: number | null;
@@ -437,6 +484,8 @@ export interface UseCaseRecord {
   status: number | null;
   reviewedBy: string | null;
   finalTool: number | null;
+  finalAppPlatform: number | null;
+  finalDataStore: number | null;
   reviewerNotes: string | null;
   infoNeeded: string | null;
   decisionDate: string | null;
@@ -499,6 +548,16 @@ export function currencyCodeFromName(name: string | null): string | null {
 function toBase(value: number | null, base: number | null, exchangeRate: number | null): number | null {
   if (base !== null) return base;
   return value !== null && exchangeRate ? value / exchangeRate : null;
+}
+
+/** CoE's final app platform when set, otherwise the intake agent's recommendation. */
+export function appPlatform(record: UseCaseRecord): number | null {
+  return record.finalAppPlatform ?? record.recommendedAppPlatform;
+}
+
+/** CoE's final data store when set, otherwise the intake agent's recommendation. */
+export function dataStore(record: UseCaseRecord): number | null {
+  return record.finalDataStore ?? record.recommendedDataStore;
 }
 
 /** Validated value when the CoE has set one, otherwise the agent's estimate (transaction currency). */
@@ -582,6 +641,11 @@ export function toUseCase(row: Sams_usecases, systems: TargetSystem[]): UseCaseR
     complexity: numeric(row.sams_complexity),
     confidence: numeric(row.sams_confidence),
     assumptions: text(row.sams_assumptions),
+    needsApp: numeric(row.sams_needsapp),
+    recommendedAppPlatform: numeric(row.sams_recommendedappplatform),
+    needsNewDataStore: numeric(row.sams_needsnewdatastore),
+    recommendedDataStore: numeric(row.sams_recommendeddatastore),
+    solutionShapeRationale: text(row.sams_solutionshaperationale),
     valueScore: numeric(row.sams_valuescore),
     feasibilityScore: numeric(row.sams_feasibilityscore),
     priorityScore: numeric(row.sams_priorityscore),
@@ -609,6 +673,8 @@ export function toUseCase(row: Sams_usecases, systems: TargetSystem[]): UseCaseR
     status: numeric(row.sams_status),
     reviewedBy: text(row.sams_reviewedby),
     finalTool: numeric(row.sams_finaltool),
+    finalAppPlatform: numeric(row.sams_finalappplatform),
+    finalDataStore: numeric(row.sams_finaldatastore),
     reviewerNotes: text(row.sams_reviewernotes),
     infoNeeded: text(row.sams_infoneeded),
     decisionDate: text(row.sams_decisiondate),

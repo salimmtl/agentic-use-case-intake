@@ -37,6 +37,11 @@ const USECASE_SELECT = [
   'sams_complexity',
   'sams_confidence',
   'sams_assumptions',
+  'sams_needsapp',
+  'sams_recommendedappplatform',
+  'sams_needsnewdatastore',
+  'sams_recommendeddatastore',
+  'sams_solutionshaperationale',
   'sams_valuescore',
   'sams_feasibilityscore',
   'sams_priorityscore',
@@ -55,6 +60,8 @@ const USECASE_SELECT = [
   'sams_status',
   'sams_reviewedby',
   'sams_finaltool',
+  'sams_finalappplatform',
+  'sams_finaldatastore',
   'sams_reviewernotes',
   'sams_infoneeded',
   'sams_decisiondate',
@@ -92,6 +99,9 @@ export async function loadWorkspace(): Promise<UseCaseRecord[]> {
 export interface ReviewUpdate {
   status: number;
   finalTool?: number;
+  /** Final app platform / data store; null clears it, undefined leaves it unchanged. */
+  finalAppPlatform?: number | null;
+  finalDataStore?: number | null;
   reviewerNotes?: string;
   infoNeeded?: string;
   /** Validated annual value in the record's currency; null clears it, undefined leaves it unchanged. */
@@ -118,6 +128,12 @@ export async function saveReview(useCase: UseCaseRecord, update: ReviewUpdate): 
 
   if (update.validatedAnnualValue !== undefined) {
     fields.sams_validatedannualvalue = update.validatedAnnualValue;
+  }
+  if (update.finalAppPlatform !== undefined) {
+    fields.sams_finalappplatform = update.finalAppPlatform;
+  }
+  if (update.finalDataStore !== undefined) {
+    fields.sams_finaldatastore = update.finalDataStore;
   }
 
   if (update.status !== useCase.status && decisionStatuses.includes(update.status as never)) {

@@ -1,7 +1,7 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <CanvasApp xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
   <Name>sams_agenticusecasestudio_ddc69</Name>
-  <AppVersion>2026-11-03T17:49:28Z</AppVersion>
+  <AppVersion>2026-12-03T19:14:49Z</AppVersion>
   <Status>Ready</Status>
   <CreatedByClientVersion>0.0.0.0</CreatedByClientVersion>
   <MinClientVersion>0.0.0.0</MinClientVersion>
@@ -28,7 +28,7 @@
   <IsCustomizable>1</IsCustomizable>
   <CodeAppPackageUris>
     <CodeAppPackageUri>/CanvasApps/sams_agenticusecasestudio_ddc69_CodeAppPackages/index.html_ContentType_text/html</CodeAppPackageUri>
-    <CodeAppPackageUri>/CanvasApps/sams_agenticusecasestudio_ddc69_CodeAppPackages/assets/index-BoqUb5eg.js_ContentType_application/javascript</CodeAppPackageUri>
-    <CodeAppPackageUri>/CanvasApps/sams_agenticusecasestudio_ddc69_CodeAppPackages/assets/index-M8yGvV4T.css_ContentType_text/css</CodeAppPackageUri>
+    <CodeAppPackageUri>/CanvasApps/sams_agenticusecasestudio_ddc69_CodeAppPackages/assets/index-CRCPQFqX.js_ContentType_application/javascript</CodeAppPackageUri>
+    <CodeAppPackageUri>/CanvasApps/sams_agenticusecasestudio_ddc69_CodeAppPackages/assets/index-MAbcRfAq.css_ContentType_text/css</CodeAppPackageUri>
   </CodeAppPackageUris>
 </CanvasApp>

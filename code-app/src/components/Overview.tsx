@@ -2,11 +2,13 @@ import { Bars, Donut } from './Charts';
 import { group, isRecent, lastSevenDays, trend } from './chartUtils';
 import { Empty, Kpi, UseCaseList } from './Shared';
 import {
+  APP_PLATFORM_LABELS,
   AUDIENCE_LABELS,
   CREDIT_COLORS,
   CREDIT_LABELS,
   CREDIT_OPTIONS,
   CreditBand,
+  DATA_STORE_LABELS,
   STATUS_COLORS,
   STATUS_LABELS,
   STATUS_OPTIONS,
@@ -15,7 +17,9 @@ import {
   VALUE_DRIVER_LABELS,
   VALUE_DRIVER_OPTIONS,
   annualValueBase,
+  appPlatform,
   baseCurrencyCode,
+  dataStore,
   labelFor,
   type UseCaseRecord,
 } from '../domain';
@@ -60,6 +64,12 @@ export function Overview({
   }))
     .filter((item) => item.count > 0)
     .sort((a, b) => b.count - a.count);
+  const platformData = group(records, (record) =>
+    labelFor(APP_PLATFORM_LABELS, appPlatform(record), 'Not assessed'),
+  );
+  const dataStoreData = group(records, (record) =>
+    labelFor(DATA_STORE_LABELS, dataStore(record), 'Not assessed'),
+  );
 
   return (
     <div className="stack">
@@ -129,6 +139,8 @@ export function Overview({
           title="By recommended tool"
           data={group(records, (record) => labelFor(TOOL_LABELS, record.recommendedTool, 'Not assessed'))}
         />
+        <Bars title="By app platform" data={platformData} />
+        <Bars title="By data store" data={dataStoreData} />
         <Bars
           title="By audience"
           data={group(records, (record) => labelFor(AUDIENCE_LABELS, record.audience, 'Not specified'))}

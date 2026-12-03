@@ -165,6 +165,9 @@ def build_usecase_form(system_view_id):
             section("Recommended tool", UC, ["sams_recommendedtool", "sams_alternativetool", "sams_complexity",
                                              "sams_confidence"]),
             section("Rationale", UC, ["sams_rationale", "sams_assumptions"], columns=1),
+            section("Solution shape", UC, ["sams_needsapp", "sams_recommendedappplatform", "sams_needsnewdatastore",
+                                           "sams_recommendeddatastore"]),
+            section("Solution shape rationale", UC, ["sams_solutionshaperationale"], columns=1, show_label=False),
             section("Credit estimate", UC, ["sams_creditband", "sams_estimatedmonthlycredits"]),
             section("Credit drivers", UC, ["sams_creditdrivers"], columns=1, show_label=False),
             section("Scores", UC, ["sams_feasibilityscore", "sams_priorityscore", "sams_rubricversion"]),
@@ -177,7 +180,8 @@ def build_usecase_form(system_view_id):
             section("Value notes", UC, ["sams_valuenotes"], columns=1, show_label=False),
         ]),
         tab("Review", [
-            section("Decision", UC, ["sams_status", "sams_finaltool", "sams_reviewedby", "sams_decisiondate"]),
+            section("Decision", UC, ["sams_status", "sams_finaltool", "sams_finalappplatform", "sams_finaldatastore",
+                                     "sams_reviewedby", "sams_decisiondate"]),
             section("Notes", UC, ["sams_infoneeded", "sams_reviewernotes"], columns=1),
         ]),
         tab("Target systems", [
@@ -205,7 +209,8 @@ def build_system_form():
 
 # ---------------------------------------------------------------- views
 UC_COLS = [("sams_usecasenumber", 110), ("sams_name", 260), ("sams_status", 110), ("sams_recommendedtool", 220),
-           ("sams_creditband", 110), ("sams_estimatedannualvalue", 130), ("sams_audience", 140), ("sams_usersband", 120),
+           ("sams_recommendedappplatform", 180), ("sams_creditband", 110), ("sams_estimatedannualvalue", 130),
+           ("sams_audience", 140), ("sams_usersband", 120),
            ("sams_priorityscore", 90),
            ("sams_submitteremail", 200), ("createdon", 130)]
 SYS_COLS = [("sams_name", 220), ("sams_systemtype", 160), ("sams_access", 120), ("sams_connectoravailable", 120),

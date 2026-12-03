@@ -2,6 +2,8 @@ import { useState } from 'react';
 import { saveReview } from '../dataverse';
 import {
   ANNUAL_VALUE_BAND_LABELS,
+  APP_PLATFORM_LABELS,
+  APP_PLATFORM_OPTIONS,
   AUDIENCE_LABELS,
   CAPABILITY_LABELS,
   CHANNEL_LABELS,
@@ -9,6 +11,8 @@ import {
   CREDIT_LABELS,
   DATA_COLORS,
   DATA_SOURCE_LABELS,
+  DATA_STORE_LABELS,
+  DATA_STORE_OPTIONS,
   FREQUENCY_LABELS,
   LEVEL_LABELS,
   LICENCE_LABELS,
@@ -35,6 +39,10 @@ import { creditWidth, formatDate, formatMoney, formatMoneyFull, formatNumber } f
 
 // Matches the column's maximum in Dataverse (scripts/schema_def.py).
 const MAX_ANNUAL_VALUE = 100_000_000_000;
+
+function optionValue(value: number | null): string {
+  return value === null ? '' : String(value);
+}
 
 function Recommendation({ record, config }: { record: UseCaseRecord; config: AppConfig }) {
   return (
@@ -133,6 +141,66 @@ function ValuePanel({ record }: { record: UseCaseRecord }) {
   );
 }
 
+function ShapeRow({
+  label,
+  labels,
+  recommended,
+  final,
+  need,
+}: {
+  label: string;
+  labels: Record<number, string>;
+  recommended: number | null;
+  final: number | null;
+  need?: string;
+}) {
+  const recommendedLabel = labelFor(labels, recommended, 'Not assessed');
+  const notes = need ? [need] : [];
+  if (final === null) notes.push('Intake agent recommendation');
+  else if (final === recommended) notes.push('Confirmed by CoE');
+  else notes.push(`CoE final · recommended: ${recommendedLabel}`);
+  return (
+    <div className="shapeRow">
+      <span className="shapeRow__label">{label}</span>
+      <div className="shapeRow__body">
+        <b>{final === null ? recommendedLabel : labelFor(labels, final)}</b>
+        <small>{notes.join(' · ')}</small>
+      </div>
+    </div>
+  );
+}
+
+function SolutionShape({ record }: { record: UseCaseRecord }) {
+  return (
+    <section className="panel solutionShape">
+      <h3>Solution shape</h3>
+      <div className="shapeRows">
+        <ShapeRow
+          label="Agent"
+          labels={TOOL_LABELS}
+          recommended={record.recommendedTool}
+          final={record.finalTool}
+        />
+        <ShapeRow
+          label="App"
+          labels={APP_PLATFORM_LABELS}
+          recommended={record.recommendedAppPlatform}
+          final={record.finalAppPlatform}
+          need={`App needed: ${labelFor(YES_NO_UNKNOWN_LABELS, record.needsApp)}`}
+        />
+        <ShapeRow
+          label="Data"
+          labels={DATA_STORE_LABELS}
+          recommended={record.recommendedDataStore}
+          final={record.finalDataStore}
+          need={`New data store needed: ${labelFor(YES_NO_UNKNOWN_LABELS, record.needsNewDataStore)}`}
+        />
+      </div>
+      <Info label="Why this shape" value={record.solutionShapeRationale} />
+    </section>
+  );
+}
+
 function Systems({ record }: { record: UseCaseRecord }) {
   return (
     <section className="panel">
@@ -171,6 +239,12 @@ function Review({
     record.finalTool ?? record.recommendedTool ?? TOOL_OPTIONS[0],
   );
   const [notes, setNotes] = useState(record.reviewerNotes ?? '');
+  const [finalAppPlatform, setFinalAppPlatform] = useState(
+    optionValue(record.finalAppPlatform ?? record.recommendedAppPlatform),
+  );
+  const [finalDataStore, setFinalDataStore] = useState(
+    optionValue(record.finalDataStore ?? record.recommendedDataStore),
+  );
   const [info, setInfo] = useState(record.infoNeeded ?? '');
   const [validatedValue, setValidatedValue] = useState(
     record.validatedAnnualValue === null ? '' : String(record.validatedAnnualValue),
@@ -198,6 +272,8 @@ function Review({
       await saveReview(record, {
         status,
         finalTool,
+        finalAppPlatform: finalAppPlatform === '' ? null : Number(finalAppPlatform),
+        finalDataStore: finalDataStore === '' ? null : Number(finalDataStore),
         reviewerNotes: notes,
         infoNeeded: info,
         validatedAnnualValue,
@@ -232,6 +308,28 @@ function Review({
             {TOOL_OPTIONS.map((option) => (
               <option key={option} value={option}>
                 {TOOL_LABELS[option]}
+              </option>
+            ))}
+          </select>
+        </label>
+        <label>
+          <span>Final app platform</span>
+          <select value={finalAppPlatform} onChange={(event) => setFinalAppPlatform(event.target.value)}>
+            <option value="">Not set</option>
+            {APP_PLATFORM_OPTIONS.map((option) => (
+              <option key={option} value={option}>
+                {APP_PLATFORM_LABELS[option]}
+              </option>
+            ))}
+          </select>
+        </label>
+        <label>
+          <span>Final data store</span>
+          <select value={finalDataStore} onChange={(event) => setFinalDataStore(event.target.value)}>
+            <option value="">Not set</option>
+            {DATA_STORE_OPTIONS.map((option) => (
+              <option key={option} value={option}>
+                {DATA_STORE_LABELS[option]}
               </option>
             ))}
           </select>
@@ -343,6 +441,7 @@ export function Detail({
 
         <Recommendation record={record} config={config} />
         <ValuePanel record={record} />
+        <SolutionShape record={record} />
         <Systems record={record} />
         {!canReview && record.infoNeeded ? (
           <section className="panel warning">

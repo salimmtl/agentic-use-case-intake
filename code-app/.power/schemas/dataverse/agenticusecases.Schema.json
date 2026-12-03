@@ -237,9 +237,10 @@
             "Copilot Cowork",
             "Agent Builder (declarative agent)",
             "Copilot Studio - Standard harness",
-            "Copilot Studio - GitHub Copilot harness",
+            "Copilot Studio - Microsoft Copilot harness",
             "Microsoft Foundry",
-            "No agent needed - Power Automate / workflow"
+            "No agent needed - Power Automate / workflow",
+            "Copilot Studio - Customer Conversation harness"
           ],
           "x-ms-enum-values": [
             726410000,
@@ -248,9 +249,11 @@
             726410003,
             726410004,
             726410005,
-            726410006
+            726410006,
+            726410007
           ],
           "Color": [
+            null,
             null,
             null,
             null,
@@ -325,16 +328,19 @@
             "Draft or summarize content",
             "Take actions in systems",
             "Run on its own when something happens",
-            "Work through multi-step tasks with judgment"
+            "Work through multi-step tasks with judgment",
+            "Hand off to a person when needed"
           ],
           "x-ms-enum-values": [
             726410000,
             726410001,
             726410002,
             726410003,
-            726410004
+            726410004,
+            726410005
           ],
           "Color": [
+            null,
             null,
             null,
             null,
@@ -694,6 +700,86 @@
           "x-ms-dataverse-type": "IntegerType",
           "x-ms-schema-name": "sams_FeasibilityScore"
         },
+        "sams_finalappplatform": {
+          "type": "string",
+          "title": "Final App Platform",
+          "x-ms-dataverse-attribute": "sams_finalappplatform",
+          "x-ms-dataverse-type": "PicklistType",
+          "x-ms-schema-name": "sams_FinalAppPlatform",
+          "enum": [
+            "Power Apps (canvas, model-driven or code app)",
+            "Copilot Studio app (Copilot Managed Runtime)",
+            "Power Pages (external users)",
+            "No app needed",
+            "CoE to define"
+          ],
+          "x-ms-enum-values": [
+            726410000,
+            726410001,
+            726410002,
+            726410003,
+            726410004
+          ],
+          "Color": [
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "x-ms-optionsetmetadataid": "f4fce64e-4aef-f111-84ea-7c1e52064fd6",
+          "x-ms-isGlobal": true,
+          "x-ms-optionsetdisplayname": "App Platform",
+          "x-ms-optionSetType": "Picklist"
+        },
+        "sams_finalappplatformname": {
+          "type": "string",
+          "title": "sams_finalappplatformname",
+          "x-ms-dataverse-attribute": "sams_finalappplatformname",
+          "x-ms-dataverse-type": "VirtualType",
+          "x-ms-schema-name": "sams_finalappplatformName",
+          "x-ms-read-only": true
+        },
+        "sams_finaldatastore": {
+          "type": "string",
+          "title": "Final Data Store",
+          "x-ms-dataverse-attribute": "sams_finaldatastore",
+          "x-ms-dataverse-type": "PicklistType",
+          "x-ms-schema-name": "sams_FinalDataStore",
+          "enum": [
+            "Dataverse",
+            "Existing system of record (no new store)",
+            "SharePoint list",
+            "No data store needed",
+            "CoE to define"
+          ],
+          "x-ms-enum-values": [
+            726410000,
+            726410001,
+            726410002,
+            726410003,
+            726410004
+          ],
+          "Color": [
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "x-ms-optionsetmetadataid": "f8fce64e-4aef-f111-84ea-7c1e52064fd6",
+          "x-ms-isGlobal": true,
+          "x-ms-optionsetdisplayname": "Data Store",
+          "x-ms-optionSetType": "Picklist"
+        },
+        "sams_finaldatastorename": {
+          "type": "string",
+          "title": "sams_finaldatastorename",
+          "x-ms-dataverse-attribute": "sams_finaldatastorename",
+          "x-ms-dataverse-type": "VirtualType",
+          "x-ms-schema-name": "sams_finaldatastoreName",
+          "x-ms-read-only": true
+        },
         "sams_finaltool": {
           "type": "string",
           "title": "Final Tool",
@@ -705,9 +791,10 @@
             "Copilot Cowork",
             "Agent Builder (declarative agent)",
             "Copilot Studio - Standard harness",
-            "Copilot Studio - GitHub Copilot harness",
+            "Copilot Studio - Microsoft Copilot harness",
             "Microsoft Foundry",
-            "No agent needed - Power Automate / workflow"
+            "No agent needed - Power Automate / workflow",
+            "Copilot Studio - Customer Conversation harness"
           ],
           "x-ms-enum-values": [
             726410000,
@@ -716,9 +803,11 @@
             726410003,
             726410004,
             726410005,
-            726410006
+            726410006,
+            726410007
           ],
           "Color": [
+            null,
             null,
             null,
             null,
@@ -764,6 +853,74 @@
           "x-ms-dataverse-primary-name": true,
           "required": true,
           "maxLength": 200
+        },
+        "sams_needsapp": {
+          "type": "string",
+          "title": "App Needed",
+          "x-ms-dataverse-attribute": "sams_needsapp",
+          "x-ms-dataverse-type": "PicklistType",
+          "x-ms-schema-name": "sams_NeedsApp",
+          "enum": [
+            "Yes",
+            "No",
+            "Not sure"
+          ],
+          "x-ms-enum-values": [
+            726410000,
+            726410001,
+            726410002
+          ],
+          "Color": [
+            null,
+            null,
+            null
+          ],
+          "x-ms-optionsetmetadataid": "ba0e454a-36b8-f111-aaae-7c1e52408682",
+          "x-ms-isGlobal": true,
+          "x-ms-optionsetdisplayname": "Yes No Unknown",
+          "x-ms-optionSetType": "Picklist"
+        },
+        "sams_needsappname": {
+          "type": "string",
+          "title": "sams_needsappname",
+          "x-ms-dataverse-attribute": "sams_needsappname",
+          "x-ms-dataverse-type": "VirtualType",
+          "x-ms-schema-name": "sams_needsappName",
+          "x-ms-read-only": true
+        },
+        "sams_needsnewdatastore": {
+          "type": "string",
+          "title": "New Data Store Needed",
+          "x-ms-dataverse-attribute": "sams_needsnewdatastore",
+          "x-ms-dataverse-type": "PicklistType",
+          "x-ms-schema-name": "sams_NeedsNewDataStore",
+          "enum": [
+            "Yes",
+            "No",
+            "Not sure"
+          ],
+          "x-ms-enum-values": [
+            726410000,
+            726410001,
+            726410002
+          ],
+          "Color": [
+            null,
+            null,
+            null
+          ],
+          "x-ms-optionsetmetadataid": "ba0e454a-36b8-f111-aaae-7c1e52408682",
+          "x-ms-isGlobal": true,
+          "x-ms-optionsetdisplayname": "Yes No Unknown",
+          "x-ms-optionSetType": "Picklist"
+        },
+        "sams_needsnewdatastorename": {
+          "type": "string",
+          "title": "sams_needsnewdatastorename",
+          "x-ms-dataverse-attribute": "sams_needsnewdatastorename",
+          "x-ms-dataverse-type": "VirtualType",
+          "x-ms-schema-name": "sams_needsnewdatastoreName",
+          "x-ms-read-only": true
         },
         "sams_predictability": {
           "type": "string",
@@ -825,6 +982,86 @@
           "x-ms-schema-name": "sams_Rationale",
           "maxLength": 10000
         },
+        "sams_recommendedappplatform": {
+          "type": "string",
+          "title": "Recommended App Platform",
+          "x-ms-dataverse-attribute": "sams_recommendedappplatform",
+          "x-ms-dataverse-type": "PicklistType",
+          "x-ms-schema-name": "sams_RecommendedAppPlatform",
+          "enum": [
+            "Power Apps (canvas, model-driven or code app)",
+            "Copilot Studio app (Copilot Managed Runtime)",
+            "Power Pages (external users)",
+            "No app needed",
+            "CoE to define"
+          ],
+          "x-ms-enum-values": [
+            726410000,
+            726410001,
+            726410002,
+            726410003,
+            726410004
+          ],
+          "Color": [
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "x-ms-optionsetmetadataid": "f4fce64e-4aef-f111-84ea-7c1e52064fd6",
+          "x-ms-isGlobal": true,
+          "x-ms-optionsetdisplayname": "App Platform",
+          "x-ms-optionSetType": "Picklist"
+        },
+        "sams_recommendedappplatformname": {
+          "type": "string",
+          "title": "sams_recommendedappplatformname",
+          "x-ms-dataverse-attribute": "sams_recommendedappplatformname",
+          "x-ms-dataverse-type": "VirtualType",
+          "x-ms-schema-name": "sams_recommendedappplatformName",
+          "x-ms-read-only": true
+        },
+        "sams_recommendeddatastore": {
+          "type": "string",
+          "title": "Recommended Data Store",
+          "x-ms-dataverse-attribute": "sams_recommendeddatastore",
+          "x-ms-dataverse-type": "PicklistType",
+          "x-ms-schema-name": "sams_RecommendedDataStore",
+          "enum": [
+            "Dataverse",
+            "Existing system of record (no new store)",
+            "SharePoint list",
+            "No data store needed",
+            "CoE to define"
+          ],
+          "x-ms-enum-values": [
+            726410000,
+            726410001,
+            726410002,
+            726410003,
+            726410004
+          ],
+          "Color": [
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "x-ms-optionsetmetadataid": "f8fce64e-4aef-f111-84ea-7c1e52064fd6",
+          "x-ms-isGlobal": true,
+          "x-ms-optionsetdisplayname": "Data Store",
+          "x-ms-optionSetType": "Picklist"
+        },
+        "sams_recommendeddatastorename": {
+          "type": "string",
+          "title": "sams_recommendeddatastorename",
+          "x-ms-dataverse-attribute": "sams_recommendeddatastorename",
+          "x-ms-dataverse-type": "VirtualType",
+          "x-ms-schema-name": "sams_recommendeddatastoreName",
+          "x-ms-read-only": true
+        },
         "sams_recommendedtool": {
           "type": "string",
           "title": "Recommended Tool",
@@ -836,9 +1073,10 @@
             "Copilot Cowork",
             "Agent Builder (declarative agent)",
             "Copilot Studio - Standard harness",
-            "Copilot Studio - GitHub Copilot harness",
+            "Copilot Studio - Microsoft Copilot harness",
             "Microsoft Foundry",
-            "No agent needed - Power Automate / workflow"
+            "No agent needed - Power Automate / workflow",
+            "Copilot Studio - Customer Conversation harness"
           ],
           "x-ms-enum-values": [
             726410000,
@@ -847,9 +1085,11 @@
             726410003,
             726410004,
             726410005,
-            726410006
+            726410006,
+            726410007
           ],
           "Color": [
+            null,
             null,
             null,
             null,
@@ -978,6 +1218,14 @@
           "x-ms-schema-name": "sams_sensitivityName",
           "x-ms-read-only": true
         },
+        "sams_solutionshaperationale": {
+          "type": "string",
+          "title": "Solution Shape Rationale",
+          "x-ms-dataverse-attribute": "sams_solutionshaperationale",
+          "x-ms-dataverse-type": "MemoType",
+          "x-ms-schema-name": "sams_SolutionShapeRationale",
+          "maxLength": 4000
+        },
         "sams_status": {
           "type": "string",
           "title": "Status",
@@ -1084,16 +1332,19 @@
             "Microsoft 365 Copilot",
             "Public website",
             "Our own app or portal",
-            "Not sure"
+            "Not sure",
+            "Phone or voice"
           ],
           "x-ms-enum-values": [
             726410000,
             726410001,
             726410002,
             726410003,
-            726410004
+            726410004,
+            726410005
           ],
           "Color": [
+            null,
             null,
             null,
             null,

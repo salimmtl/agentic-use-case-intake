@@ -1,0 +1,12 @@
+<botcomponent schemaname="sams_AgenticUseCaseIntake.file.mslearncopilotstudioharnessesmd_Kb31x">
+  <componenttype>14</componenttype>
+  <description>This knowledge source searches information contained in mslearn-copilot-studio-harnesses.md</description>
+  <filedata mimetype="application/octet-stream">mslearn-copilot-studio-harnesses.md</filedata>
+  <iscustomizable>0</iscustomizable>
+  <name>mslearn-copilot-studio-harnesses.md</name>
+  <parentbotid>
+    <schemaname>sams_AgenticUseCaseIntake</schemaname>
+  </parentbotid>
+  <statecode>0</statecode>
+  <statuscode>1</statuscode>
+</botcomponent>

@@ -33,5 +33,10 @@
         <label description="Work through multi-step tasks with judgment" languagecode="1033" />
       </labels>
     </option>
+    <option value="726410005" IsHidden="0">
+      <labels>
+        <label description="Hand off to a person when needed" languagecode="1033" />
+      </labels>
+    </option>
   </options>
 </optionset>

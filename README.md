@@ -11,8 +11,8 @@
 >
 > - **Data**: records created by the intake agent and the apps, and anything the agent does through
 >   the Dataverse MCP server with the signed-in user's permissions
-> - **Copilot Credit consumption**: the intake agent runs on the Copilot Studio **GitHub Copilot
->   harness**, which consumes Copilot Credits
+> - **Copilot Credit consumption**: the intake agent runs on the Copilot Studio **Microsoft Copilot
+>   harness** (formerly the GitHub Copilot harness), which consumes Copilot Credits
 > - **Database capacity**: Dataverse storage used by use cases, target systems and conversation summaries
 > - **Recommendations**: tool recommendations, value estimates and credit bands are **indicative planning estimates,
 >   not quotes, business cases, licensing advice or commitments**
@@ -22,8 +22,8 @@
 
 A Power Platform accelerator for collecting and triaging **agentic use case ideas**. Anyone can describe
 an idea for an AI agent to a conversational intake assistant in plain language. The assistant
-recommends the Microsoft tool best suited to build it, estimates the **value** it would bring and a
-Copilot Credit consumption band. It then saves the idea to Microsoft Dataverse, where a Center of
+recommends the Microsoft tool best suited to build it, whether it also needs an **app** and a **data
+store**, estimates the **value** it would bring and a Copilot Credit consumption band. It then saves the idea to Microsoft Dataverse, where a Center of
 Excellence (CoE) can review and prioritize the pipeline.
 
 It is built as a demonstration accelerator for sharing with customers, so the architecture is
@@ -32,9 +32,12 @@ adapt it to the tools, value rules and processes your organization uses.
 
 ![The Agentic Use Case Studio reviewer overview](screenshots/code-app-overview.png)
 
-> **New in v1.1:** the value of each use case (drivers, estimated and CoE-validated annual value),
-> value-based prioritization, a more professional reviewer workspace, and an 8-slide customer
-> overview deck in [`docs/deck`](docs/deck).
+> **New in v1.2:** the current Copilot Studio harnesses (Microsoft Copilot, **Customer Conversation**
+> and Standard), a **solution shape** recommendation (agent + app + data store), an interview that asks
+> one lettered question at a time (reply A, B, C…), Microsoft Learn knowledge and web search.
+>
+> **v1.1:** the value of each use case, value-based prioritization, a more professional reviewer
+> workspace, and an 8-slide customer overview deck in [`docs/deck`](docs/deck).
 
 ---
 
@@ -42,12 +45,16 @@ adapt it to the tools, value rules and processes your organization uses.
 
 1. **Describe**: a submitter, usually not technical, chats with the **Agentic Use Case Intake** agent in
    Teams or Microsoft 365 Copilot. They describe the idea in a few sentences, then answer only the
-   missing questions, one at a time, with short options. "Not sure" is always accepted. The target is
-   about nine questions, including one about value, and around 5 minutes.
-2. **Assess**: the agent plays back a summary and applies three rubrics:
+   missing questions, **one question per message**, with options lettered A, B, C… so they can reply with
+   a letter. "Not sure" is always the last option. At most 10 questions, around 5 minutes.
+2. **Assess**: the agent plays back a summary and applies four rubrics:
    - **Tool selection** recommends one of Microsoft 365 Copilot, Copilot Cowork, Agent Builder,
-     Copilot Studio (Standard harness), Copilot Studio (GitHub Copilot harness), Microsoft Foundry, or
-     *no agent needed (Power Automate)*, with an alternative and a plain-language rationale.
+     Copilot Studio (Standard harness), Copilot Studio (Microsoft Copilot harness), Copilot Studio
+     (Customer Conversation harness, for customer chat and voice with hand-off to a person), Microsoft
+     Foundry, or *no agent needed (Power Automate)*, with an alternative and a plain-language rationale.
+   - **Solution shape** says whether the idea also needs an **app** (Power Apps, a Copilot Studio app on
+     Copilot Managed Runtime, Power Pages for external users, none, or *CoE to define*) and a **new data
+     store** (Dataverse, the existing system of record, a SharePoint list, none, or *CoE to define*).
    - **Value estimation** turns the value drivers (time saved, cost reduction, revenue growth, risk
      and compliance, customer and employee experience) into an **estimated annual value**: hours
      saved × 12 × a blended hourly cost, plus the midpoints of any rough savings or revenue ranges.
@@ -61,7 +68,7 @@ adapt it to the tools, value rules and processes your organization uses.
    how to write the records, then replies with an ID such as `AUC-01042`.
 4. **Review**: the CoE works the pipeline in the **Agentic Use Case Studio** code app, which has a
    dashboard, a value × feasibility matrix, an inbox and review actions, including recording a
-   **validated annual value**. Back-office work happens in the **Agentic Use Case Hub** model-driven app.
+   **validated annual value** and the **final tool, app platform and data store**. Back-office work happens in the **Agentic Use Case Hub** model-driven app.
 
 Every use case moves through one lifecycle:
 
@@ -77,10 +84,10 @@ open **My submissions** in the Studio app.
 
 | Piece | Description |
 | --- | --- |
-| **Dataverse** | `Agentic Use Case` (`sams_usecase`) and `Target System` (`sams_usecasesystem`) tables, 19 global choices, auto-numbered IDs (`AUC-#####`), and value fields (drivers, savings and revenue ranges, estimated and validated annual value, value confidence and notes) |
+| **Dataverse** | `Agentic Use Case` (`sams_usecase`) and `Target System` (`sams_usecasesystem`) tables, 21 global choices, auto-numbered IDs (`AUC-#####`), value fields (drivers, savings and revenue ranges, estimated and validated annual value, value confidence and notes) and solution shape fields (app and data store, recommended and final) |
 | **Security roles** | *Agentic Use Case Submitter* (create and read own) · *Reviewer* (read and update all) · *Admin* (full) |
 | **Business skills** | *Submit agentic use case* (with a generated `choice-values.md` resource) and *Look up my agentic use cases*: Dataverse business skills the agent discovers and follows through the Dataverse MCP server |
-| **Copilot Studio agent** | *Agentic Use Case Intake*, on the GitHub Copilot harness with Entra ID sign-in. It has two skills (intake interview, assessment), a plain-language glossary as knowledge, and two tools: **Dataverse MCP Server** and Office 365 Users **Get my profile (V2)** |
+| **Copilot Studio agent** | *Agentic Use Case Intake*, on the Microsoft Copilot harness with Entra ID sign-in and web search. It has two skills (intake interview, assessment), a plain-language glossary and three Microsoft Learn snapshots as knowledge, and two tools: **Dataverse MCP Server** and Office 365 Users **Get my profile (V2)** |
 | **Code app** | *Agentic Use Case Studio* (React + TypeScript), **included in the solution**. It has a Reviewer workspace and a Submit an idea area |
 | **Model-driven app** | *Agentic Use Case Hub*, the back office: forms, 9 views, 6 charts and the *Agentic Use Case Overview* dashboard |
 | **Environment variables** | `sams_IntakeAgentUrl`, `sams_ToolGuideUrl`, `sams_CreditsGuideUrl` |
@@ -88,12 +95,16 @@ open **My submissions** in the Studio app.
 
 ### The intake agent
 
-The agent follows the architecture recommended for the GitHub Copilot harness:
+The agent follows the architecture recommended for the Microsoft Copilot harness:
 
 - **Instructions** hold global rules: scope, tone, confirmation before saving, and "only show users
   their own ideas".
 - **Skills** hold the procedures: the interview and the assessment rubrics.
-- **Knowledge** holds reference facts: a glossary that explains each tool in plain language.
+- **Knowledge** holds reference facts: a glossary that explains each tool in plain language, plus
+  snapshots of the Microsoft Learn pages on agent architecture, Copilot Studio harnesses and Copilot
+  Studio apps. **Web search** is on for anything else. (On this harness, website knowledge sources are
+  ignored while web search is on, so the Learn pages ship as files; refresh them with
+  `scripts/fetch_learn_knowledge.py`.) The rubrics, not the web, decide the recommendation.
 - **Tools** do the work: Dataverse MCP and the user's profile.
 
 Writing to Dataverse isn't hard-coded in a flow. The agent opens the **business skill** stored in
@@ -110,21 +121,23 @@ A clean, full-height app shell with a single accent colour and light and dark th
 
 - **Reviewer workspace**
   - *Overview*: KPIs (including estimated annual value and hours saved per year), status and
-    credit-band donuts, breakdowns by tool, audience and value driver, top target systems, a 12-week
+    credit-band donuts, breakdowns by tool, audience, value driver, app platform and data store, top target systems, a 12-week
     submission trend, and the newest ideas.
   - *Portfolio matrix*: value vs. feasibility bubbles, coloured by credit band.
   - *Inbox*: a searchable, filterable list of every idea, sortable by newest, highest value or
     highest priority.
-  - *Detail*: the idea, its profile, the recommendation card and a **Value** panel, plus a review
-    panel with status, final tool, validated annual value, reviewer notes and "information needed".
+  - *Detail*: the idea, its profile, the recommendation card, a **Value** panel and a **Solution shape** panel
+    (Agent · App · Data), plus a review panel with status, final tool, final app platform, final data
+    store, validated annual value, reviewer notes and "information needed".
 - **Submit an idea**
   - A button that opens the intake assistant.
-  - *My submissions*, with a read-only detail view that highlights any questions from reviewers.
+  - *My submissions*, with a read-only detail view (including the solution shape) that highlights any
+    questions from reviewers.
 
 ### The model-driven app
 
 *Agentic Use Case Hub* is the administration surface. It has full forms with Idea, Profile,
-Recommendation, Value, Review, Target systems and Conversation tabs, and views such as *New
+Recommendation (including the solution shape), Value, Review, Target systems and Conversation tabs, and views such as *New
 Submissions*, *Awaiting Review*, *Needs Info*, *Approved Portfolio*, *Highest Value*, *High Credit
 Band* and *External Facing*. Its dashboard charts the pipeline by status, tool, credit band, audience,
 week and target system.
@@ -135,9 +148,10 @@ week and target system.
 packages/           Managed and unmanaged solution zips + deployment settings template
 solution/           Unpacked Dataverse solution source (tables, apps, agent, skills, code app bundle)
 code-app/           React + TypeScript + Vite source for the Agentic Use Case Studio code app
-agent/              Copilot Studio agent source (GitHub Copilot harness YAML, pac copilot push/pull)
+agent/              Copilot Studio agent source (Microsoft Copilot harness YAML, pac copilot push/pull)
 skills/             Source of the two Dataverse business skills (SKILL.md + resources)
-rubric/             Source of truth for the tool-selection, value and credit rubrics, interview and glossary
+rubric/             Source of truth for the tool-selection, solution-shape, value and credit rubrics, interview and glossary
+knowledge/          Microsoft Learn snapshots used as agent file knowledge
 evals/              Single-turn test set for the Copilot Studio Evaluate tab + end-to-end personas
 scripts/            Python/PowerShell scripts that built the solution, and deploy.ps1
 docs/deck/          8-slide customer overview deck (.pptx) and the script that builds it
@@ -149,7 +163,7 @@ screenshots/        Screenshots used in this README
 ### Prerequisites
 
 - A Power Platform environment with Dataverse, and the System Administrator role to import
-- **Copilot Studio** with capacity for agents on the **GitHub Copilot harness** (usage-based Copilot Credits)
+- **Copilot Studio** with capacity for agents on the **Microsoft Copilot harness** (usage-based Copilot Credits)
 - The **Dataverse MCP server** allowed for Copilot Studio (on by default) and **business skills (preview)** enabled
 - Power Apps **code apps** enabled in the environment
 - [Power Platform CLI](https://aka.ms/pac/install) if you import from the command line
@@ -189,7 +203,7 @@ is in `code-app/` only for reference and customization.
    4. Share it with your submitters.
 3. **Share the apps.** Share *Agentic Use Case Studio* and *Agentic Use Case Hub* with submitters and reviewers.
 4. **Set a credit cap.** In the Power Platform admin center, allocate and cap Copilot Credits for the
-   agent. It's listed under the **GitHub Copilot** harness.
+   agent. It's listed under the **Microsoft Copilot** harness.
 5. *(Optional)* **Link the Studio app to the agent.** The *Open intake assistant* button reads
    `sams_IntakeAgentUrl`, and that value is included in the app **when it's built**. Until you rebuild
    it, the button shows a notice asking an admin to set the link, and users open the agent from Teams.
@@ -208,10 +222,10 @@ is in `code-app/` only for reference and customization.
 **As a reviewer**
 - **Triage**: open *Agentic Use Case Studio*, then work through the **Inbox**, filtering by status,
   tool, credit band and audience, and sorting by value or priority.
-- **Review**: open an idea to see the rationale, the value estimate and its drivers, credit drivers,
-  assumptions and target systems.
-- **Decide**: set the status, record the **final tool** when it differs from the agent's
-  recommendation, record the **validated annual value**, and ask for information when needed.
+- **Review**: open an idea to see the rationale, the solution shape, the value estimate and its
+  drivers, credit drivers, assumptions and target systems.
+- **Decide**: set the status, record the **final tool, app platform and data store** when they
+  differ from the agent's recommendation, record the **validated annual value**, and ask for information when needed.
 - **Prioritize**: use the **Overview** and the **Portfolio matrix**.
 
 **Presenting it**: [`docs/deck/Agentic-Use-Case-Intake.pptx`](docs/deck/Agentic-Use-Case-Intake.pptx)
@@ -222,10 +236,12 @@ how to make it yours.
 
 | To change | Edit | Then |
 | --- | --- | --- |
-| Tool selection, value or credit rules, interview questions, glossary | `rubric/*.md` | `python scripts/build_agent.py`, then `pac copilot push` from `agent/intake-agent` and publish the agent |
+| Tool selection, solution shape, value or credit rules, interview questions, glossary | `rubric/*.md` | `python scripts/build_agent.py`, then `pac copilot push` from `agent/intake-agent` and publish the agent |
 | How use cases are saved or looked up | `skills/*/SKILL.md` | `python scripts/sync_skills.py` (no agent republish needed) |
 | Credit band thresholds | `rubric/credit-estimation.md` | as for the rubrics |
 | Blended hourly cost, value bands, value score | `rubric/value-estimation.md` | as for the rubrics |
+| App platforms and data stores you standardize on | `rubric/solution-shape.md` (and the `sams_appplatform` / `sams_datastore` choices in `scripts/schema_def.py`) | as for the rubrics; run `scripts/create_schema.py` for new choice options |
+| Microsoft Learn knowledge snapshots | `scripts/fetch_learn_knowledge.py` | then `build_agent.py`, push and publish |
 | The code app | `code-app/src` | see [`code-app/README.md`](code-app/README.md) |
 
 The scripts read `DATAVERSE_URL` and `TENANT_ID` from a `.env` file (see `.env.example`), sign in once
@@ -244,7 +260,7 @@ Dataverse side idempotently.
 
 ## Notes and limitations
 
-- **This harness charges for every turn.** Agents on the GitHub Copilot harness consume Copilot
+- **This harness charges for every turn.** Agents on the Microsoft Copilot harness consume Copilot
   Credits for build, test, evaluation and every conversation, for licensed and unlicensed users alike.
   A structured interview on its own would fit the Standard harness; this harness is used for the
   reasoning and recommendation step. Cap the agent.

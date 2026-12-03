@@ -22,19 +22,22 @@ CHOICES = {
         "Business systems (CRM, ERP, ticketing...)", "None or not sure")),
     "sams_capabilities": ("Agent Capabilities", opts(
         "Answer questions", "Draft or summarize content", "Take actions in systems",
-        "Run on its own when something happens", "Work through multi-step tasks with judgment")),
+        "Run on its own when something happens", "Work through multi-step tasks with judgment",
+        "Hand off to a person when needed")),
     "sams_predictability": ("Process Predictability", opts(
         "Same steps every time", "Mostly the same, some exceptions", "Varies a lot case by case", "Not sure")),
     "sams_usagechannel": ("Usage Channel", opts(
-        "Microsoft Teams", "Microsoft 365 Copilot", "Public website", "Our own app or portal", "Not sure")),
+        "Microsoft Teams", "Microsoft 365 Copilot", "Public website", "Our own app or portal", "Not sure",
+        "Phone or voice")),
     "sams_copilotlicence": ("M365 Copilot Licence", opts("Yes, all users", "Some users", "No", "Not sure")),
     "sams_sensitivity": ("Data Sensitivity", opts(
         "No sensitive data", "Personal information", "Financial information", "Regulated or confidential", "Not sure")),
     "sams_urgency": ("Urgency", opts("Exploring the idea", "Within 6 months", "Within 3 months", "As soon as possible")),
     "sams_agentictool": ("Agentic Tool", opts(
         "Microsoft 365 Copilot", "Copilot Cowork", "Agent Builder (declarative agent)",
-        "Copilot Studio - Standard harness", "Copilot Studio - GitHub Copilot harness",
-        "Microsoft Foundry", "No agent needed - Power Automate / workflow")),
+        "Copilot Studio - Standard harness", "Copilot Studio - Microsoft Copilot harness",
+        "Microsoft Foundry", "No agent needed - Power Automate / workflow",
+        "Copilot Studio - Customer Conversation harness")),
     "sams_creditband": ("Credit Band", opts("Included (about 0)", "Low", "Medium", "High")),
     "sams_level": ("Level", opts("Low", "Medium", "High")),
     "sams_usecasestatus": ("Use Case Status", opts(
@@ -51,6 +54,13 @@ CHOICES = {
     "sams_annualvalueband": ("Annual Value Range", opts(
         "Under 10,000", "10,000 to 50,000", "50,000 to 250,000", "250,000 to 1 million", "Over 1 million",
         "Not sure")),
+    # Solution shape: the app and data store around the agent
+    "sams_appplatform": ("App Platform", opts(
+        "Power Apps (canvas, model-driven or code app)", "Copilot Studio app (Copilot Managed Runtime)",
+        "Power Pages (external users)", "No app needed", "CoE to define")),
+    "sams_datastore": ("Data Store", opts(
+        "Dataverse", "Existing system of record (no new store)", "SharePoint list", "No data store needed",
+        "CoE to define")),
 }
 
 STATUS_SUBMITTED = V + 1
@@ -103,6 +113,12 @@ USECASE = {
         ("Complexity", "Complexity", "choice", {"set": "sams_level"}),
         ("Confidence", "Confidence", "choice", {"set": "sams_level"}),
         ("Assumptions", "Assumptions and Open Questions", "memo", {"max": 4000}),
+        # Solution shape (agent + app + data)
+        ("NeedsApp", "App Needed", "choice", {"set": "sams_yesnounknown"}),
+        ("RecommendedAppPlatform", "Recommended App Platform", "choice", {"set": "sams_appplatform"}),
+        ("NeedsNewDataStore", "New Data Store Needed", "choice", {"set": "sams_yesnounknown"}),
+        ("RecommendedDataStore", "Recommended Data Store", "choice", {"set": "sams_datastore"}),
+        ("SolutionShapeRationale", "Solution Shape Rationale", "memo", {"max": 4000}),
         ("ValueScore", "Value Score", "int", {"min": 1, "max": 5}),
         ("FeasibilityScore", "Feasibility Score", "int", {"min": 1, "max": 5}),
         ("PriorityScore", "Priority Score", "int", {"min": 1, "max": 25}),
@@ -111,6 +127,8 @@ USECASE = {
         ("Status", "Status", "choice", {"set": "sams_usecasestatus", "default": STATUS_SUBMITTED}),
         ("ReviewedBy", "Reviewed By", "email", {}),
         ("FinalTool", "Final Tool", "choice", {"set": "sams_agentictool"}),
+        ("FinalAppPlatform", "Final App Platform", "choice", {"set": "sams_appplatform"}),
+        ("FinalDataStore", "Final Data Store", "choice", {"set": "sams_datastore"}),
         ("ReviewerNotes", "Reviewer Notes", "memo", {"max": 4000}),
         ("InfoNeeded", "Information Needed", "memo", {"max": 2000}),
         ("DecisionDate", "Decision Date", "date", {}),

@@ -30,7 +30,7 @@
     </option>
     <option value="726410004" ExternalValue="" IsHidden="0">
       <labels>
-        <label description="Copilot Studio - GitHub Copilot harness" languagecode="1033" />
+        <label description="Copilot Studio - Microsoft Copilot harness" languagecode="1033" />
       </labels>
     </option>
     <option value="726410005" ExternalValue="" IsHidden="0">
@@ -41,6 +41,11 @@
     <option value="726410006" ExternalValue="" IsHidden="0">
       <labels>
         <label description="No agent needed - Power Automate / workflow" languagecode="1033" />
+      </labels>
+    </option>
+    <option value="726410007" IsHidden="0">
+      <labels>
+        <label description="Copilot Studio - Customer Conversation harness" languagecode="1033" />
       </labels>
     </option>
   </options>

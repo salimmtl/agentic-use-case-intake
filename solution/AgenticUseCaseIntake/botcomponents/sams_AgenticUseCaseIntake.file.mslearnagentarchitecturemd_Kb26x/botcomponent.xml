@@ -1,0 +1,12 @@
+<botcomponent schemaname="sams_AgenticUseCaseIntake.file.mslearnagentarchitecturemd_Kb26x">
+  <componenttype>14</componenttype>
+  <description>This knowledge source searches information contained in mslearn-agent-architecture.md</description>
+  <filedata mimetype="application/octet-stream">mslearn-agent-architecture.md</filedata>
+  <iscustomizable>0</iscustomizable>
+  <name>mslearn-agent-architecture.md</name>
+  <parentbotid>
+    <schemaname>sams_AgenticUseCaseIntake</schemaname>
+  </parentbotid>
+  <statecode>0</statecode>
+  <statuscode>1</statuscode>
+</botcomponent>

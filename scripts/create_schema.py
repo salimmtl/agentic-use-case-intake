@@ -76,7 +76,7 @@ def required(flag):
 def create_choices():
     for name, (display, options) in S.CHOICES.items():
         if exists(f"GlobalOptionSetDefinitions(Name='{name}')"):
-            print(f"[SKIP] choice {name}")
+            sync_options(name, options)
             continue
         body = {
             "@odata.type": "Microsoft.Dynamics.CRM.OptionSetMetadata",
@@ -87,6 +87,27 @@ def create_choices():
             "Options": [{"Value": v, "Label": label(t)} for v, t in options],
         }
         ok(*call("POST", "GlobalOptionSetDefinitions", body)[:2], f"choice {name}")
+
+
+def sync_options(name, options):
+    """Relabel changed options and append new ones on an existing global choice (values are never removed)."""
+    status, payload, _ = call("GET", f"GlobalOptionSetDefinitions(Name='{name}')", solution=False)
+    if status >= 300:
+        ok(status, payload, f"read choice {name}")
+    current = {o["Value"]: (o["Label"].get("UserLocalizedLabel") or {}).get("Label") for o in payload["Options"]}
+    changed = False
+    for value, text in options:
+        if value not in current:
+            body = {"OptionSetName": name, "Value": value, "Label": label(text), "SolutionUniqueName": SOLUTION}
+            ok(*call("POST", "InsertOptionValue", body)[:2], f"choice {name}: add {value} '{text}'")
+            changed = True
+        elif current[value] != text:
+            body = {"OptionSetName": name, "Value": value, "Label": label(text), "MergeLabels": True,
+                    "SolutionUniqueName": SOLUTION}
+            ok(*call("POST", "UpdateOptionValue", body)[:2], f"choice {name}: relabel {value} '{text}'")
+            changed = True
+    if not changed:
+        print(f"[SKIP] choice {name}")
 
 
 # ---------- Columns ----------

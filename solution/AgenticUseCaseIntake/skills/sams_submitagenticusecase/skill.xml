@@ -18,6 +18,7 @@ Saves a confirmed agentic use case to Dataverse with the Dataverse MCP server.
 | Profile answers | recommended | Audience, number of users, frequency, data sources, capabilities, predictability, document heavy, usage channel, M365 Copilot licence, sensitivity, urgency. Use the "Not sure" option when the user doesn't know. |
 | Value | recommended | Value drivers, hours saved per month, annual cost savings range, annual revenue impact range (the submitter's rough answers). Use the "Not sure" range when the user doesn't know. |
 | Assessment | yes | Recommended tool, alternative tool, rationale, credit band, estimated monthly credits, credit drivers, complexity, confidence, assumptions, value score, feasibility score, estimated annual value, value confidence, value notes |
+| Solution shape | yes | App needed, recommended app platform, new data store needed, recommended data store, solution shape rationale |
 | Target systems | optional | A list of {name, system type, access, known connector} |
 | Conversation summary | yes | 5–10 lines summarizing the interview |
 | Conversation ID | optional | The conversation identifier, if available |
@@ -29,7 +30,7 @@ Saves a confirmed agentic use case to Dataverse with the Dataverse MCP server.
    - Each choice value exists in `choice-values.md` for that column's choice set.
    - Value and feasibility scores are whole numbers from 1 to 5. Priority score = value × feasibility.
    - Estimated monthly credits is a whole number ≥ 0 (use 0 when the band is Included).
-   - Estimated annual value is a whole number ≥ 0 in the environment's base currency (0 when nothing was quantified). Never set `sams_validatedannualvalue`: it belongs to the reviewers.
+   - Estimated annual value is a whole number ≥ 0 in the environment's base currency (0 when nothing was quantified). Never set `sams_validatedannualvalue`, `sams_finaltool`, `sams_finalappplatform` or `sams_finaldatastore`: they belong to the reviewers.
    - Text fits the max lengths. Shorten it if needed, never fail on length.
    - If anything required is missing, ask the user for it. Don't invent values.
 
@@ -71,16 +72,21 @@ Saves a confirmed agentic use case to Dataverse with the Dataverse MCP server.
      "sams_recommendedtool": 726410004,
      "sams_alternativetool": 726410003,
      "sams_rationale": "- ...\n- ...",
+     "sams_needsapp": 726410000,
+     "sams_recommendedappplatform": 726410000,
+     "sams_needsnewdatastore": 726410001,
+     "sams_recommendeddatastore": 726410001,
+     "sams_solutionshaperationale": "- Agent in Teams works the exceptions\n- A model-driven Power App lets the AP team track and approve them\n- Invoices stay in SAP; no new data store",
      "sams_creditband": 726410002,
-     "sams_estimatedmonthlycredits": 75000,
-     "sams_creditdrivers": "- 25 users × 20 runs × 150 credits ≈ 75,000/month\n- ...",
+     "sams_estimatedmonthlycredits": 200000,
+     "sams_creditdrivers": "- 25 users × 20 runs × 400 credits ≈ 200,000/month\n- ...",
      "sams_complexity": 726410002,
      "sams_confidence": 726410001,
      "sams_assumptions": "- ...",
      "sams_valuescore": 4,
      "sams_feasibilityscore": 3,
      "sams_priorityscore": 12,
-     "sams_rubricversion": "2026.11-v2",
+     "sams_rubricversion": "2026.12-v3",
      "sams_status": 726410001,
      "sams_conversationsummary": "...",
      "sams_conversationid": "..."
@@ -93,7 +99,7 @@ Saves a confirmed agentic use case to Dataverse with the Dataverse MCP server.
    - **Yes/no** is `true` or `false`.
    - **Status** is always `726410001` (Submitted).
    - Omit optional columns you have no value for. Never send `sams_usecasenumber`, because Dataverse generates it.
-   - Rationale, credit drivers, assumptions and value notes are markdown bullets separated by `\n`.
+   - Rationale, credit drivers, assumptions, value notes and solution shape rationale are markdown bullets separated by `\n`.
 
    The tool returns `Created record with ID &lt;guid&gt;`. Keep that GUID.
 
@@ -115,7 +121,7 @@ Saves a confirmed agentic use case to Dataverse with the Dataverse MCP server.
    When unsure, use `Other` (726410007) as the system type, and `Not sure` for access (726410003) and known connector (726410002).
    You can create all systems in **one** `create_record` call by passing them as an `items` array (max 25). Check the per-record results for failures.
 
-6. **Confirm to the user.** Give the use case ID (for example **AUC-00042**), the title, the recommended tool, the estimated annual value and the credit band, and say it's now **Submitted** for review by the CoE team. Mention they can ask "What's the status of AUC-00042?" at any time.
+6. **Confirm to the user.** Give the use case ID (for example **AUC-00042**), the title, the recommended tool, the app and data recommendation, the estimated annual value and the credit band, and say it's now **Submitted** for review by the CoE team. Mention they can ask "What's the status of AUC-00042?" at any time.
 
 ## Output
 - Success: the use case ID, the GUID, and the number of systems saved.
@@ -135,7 +141,7 @@ Saves a confirmed agentic use case to Dataverse with the Dataverse MCP server.
 
 User confirms: "Yes, that's right, please submit."
 → Validate → duplicate check (none) → `create_record` sams_usecase → GUID `8f8a…` → `read_query` gives `AUC-00042` → `create_record` ×2 for SAP and ServiceNow → reply:
-"Your idea **AUC-00042 – Invoice exception handling assistant** is submitted. Recommended: Copilot Studio (GitHub Copilot harness), credit band Medium. The CoE team will review it; ask me for its status any time."</body>
+"Your idea **AUC-00042 – Invoice exception handling assistant** is submitted. Recommended: Copilot Studio (Microsoft Copilot harness) with a Power App for the AP team, data stays in SAP; credit band Medium. The CoE team will review it; ask me for its status any time."</body>
   <description>Use when an agentic use case idea has been captured, assessed and confirmed by the user, and must be saved to Dataverse. Trigger phrases include "submit my idea", "save this use case", "create the use case" or the user confirming the intake summary. Creates one sams_usecase row and one sams_usecasesystem row per target system, then returns the use case ID (AUC-xxxxx).</description>
   <iscustomizable>1</iscustomizable>
   <ispersonal>0</ispersonal>

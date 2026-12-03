@@ -87,10 +87,10 @@ async function main() {
     s.background = { color: C.white };
     title(s, "How it works", "One conversation for the submitter. One workspace for the reviewers.");
     const steps = [
-      [fa.FaComments, "Describe", "Submitter chats with the intake agent in Teams or Microsoft 365 Copilot. Plain language, about nine questions, \"Not sure\" is fine."],
-      [fa.FaClipboardCheck, "Assess", "The agent applies your rubrics: recommended tool and alternative, estimated annual value, credit band, scores."],
+      [fa.FaComments, "Describe", "Submitter chats with the intake agent in Teams or Microsoft 365 Copilot. One question at a time with lettered answers (A, B, C); \"Not sure\" is fine."],
+      [fa.FaClipboardCheck, "Assess", "The agent applies your rubrics: recommended tool, app and data needs, estimated annual value, credit band, scores."],
       [fa.FaDatabase, "Submit", "After the user confirms, the idea is saved to Dataverse with an ID (AUC-#####) and its target systems."],
-      [fa.FaChartBar, "Review", "The CoE triages, validates value, sets the final tool and status, and prioritizes the portfolio."],
+      [fa.FaChartBar, "Review", "The CoE triages, validates value, sets the final tool, app and data, and prioritizes the portfolio."],
     ];
     for (let i = 0; i < 4; i++) {
       const x = 0.5 + i * 2.3, y = 1.95;
@@ -114,7 +114,7 @@ async function main() {
       [fa.FaBookOpen, "Business skills", "The save and look-up procedures live in Dataverse, so they can change without republishing the agent."],
       [fa.FaDesktop, "Studio app", "Code app for reviewers (overview, matrix, inbox, review) and submitters (My submissions)."],
       [fa.FaColumns, "Admin hub", "Model-driven app with forms, views, charts and a portfolio dashboard."],
-      [fa.FaFileAlt, "Editable rubrics", "Tool selection, value and credit rules as markdown files. Plus a test set and personas."],
+      [fa.FaFileAlt, "Editable rubrics", "Tool, app and data, value and credit rules as markdown files. Plus tests and personas."],
     ];
     for (let i = 0; i < 6; i++) {
       const col = i % 3, row = Math.floor(i / 3);
@@ -154,9 +154,9 @@ async function main() {
     s.background = { color: C.paper };
     title(s, "A recommendation, a value and a cost band", "Example: invoice exception handling, 25 analysts, about 120 hours saved per month.");
     const stats = [
-      ["Copilot Studio", "Recommended tool", "GitHub Copilot harness: varies case by case, document-heavy", C.accent],
+      ["Copilot Studio", "Recommended solution", "Microsoft Copilot harness agent, a Power App for approvals; invoices stay in SAP", C.accent],
       ["≈ 72K", "Estimated annual value", "120 h × 12 × 50 blended hourly cost; validated by the CoE", C.green],
-      ["Medium", "Copilot Credit band", "25 users × 20 runs × 150 credits ≈ 75K credits per month", C.amber],
+      ["Medium", "Copilot Credit band", "25 users × 20 runs × 400 credits ≈ 200K credits per month", C.amber],
     ];
     stats.forEach((st, i) => {
       const x = 0.5 + i * 3.08, y = 1.55, w = 2.84, h = 2.05;
@@ -180,7 +180,7 @@ async function main() {
     s.background = { color: C.white };
     title(s, "Make it yours", "A starting point you adapt to the tools, rules and brand your organization actually uses.");
     const rows = [
-      [fa.FaToolbox, "Your technology catalog", "Edit the tool-selection rubric to list the platforms you use (Copilot Studio, Foundry, Power Automate, or others) and when to choose each."],
+      [fa.FaToolbox, "Your technology catalog", "Edit the tool-selection rubric to list the platforms you use (Copilot Studio harnesses, Power Apps, Foundry, or others) and when to choose each."],
       [fa.FaCoins, "Your value and cost rules", "Set your blended hourly cost, value bands, credit thresholds and licence assumptions."],
       [fa.FaQuestionCircle, "Your intake questions", "Add, remove or reword questions; the agent only asks what's still missing."],
       [fa.FaUsersCog, "Your process and channels", "Statuses, roles, review steps, Teams or Microsoft 365 Copilot, and your app branding."],

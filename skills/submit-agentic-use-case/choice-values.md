@@ -41,6 +41,11 @@ Generated from `scripts/schema_def.py`. Do not edit by hand.
 | `sams_complexity` | Complexity | choice `sams_level` |  |
 | `sams_confidence` | Confidence | choice `sams_level` |  |
 | `sams_assumptions` | Assumptions and Open Questions | text (max 4000) |  |
+| `sams_needsapp` | App Needed | choice `sams_yesnounknown` |  |
+| `sams_recommendedappplatform` | Recommended App Platform | choice `sams_appplatform` |  |
+| `sams_needsnewdatastore` | New Data Store Needed | choice `sams_yesnounknown` |  |
+| `sams_recommendeddatastore` | Recommended Data Store | choice `sams_datastore` |  |
+| `sams_solutionshaperationale` | Solution Shape Rationale | text (max 4000) |  |
 | `sams_valuescore` | Value Score | whole number 1–5 |  |
 | `sams_feasibilityscore` | Feasibility Score | whole number 1–5 |  |
 | `sams_priorityscore` | Priority Score | whole number 1–25 |  |
@@ -48,6 +53,8 @@ Generated from `scripts/schema_def.py`. Do not edit by hand.
 | `sams_status` | Status | choice `sams_usecasestatus` |  |
 | `sams_reviewedby` | Reviewed By | email (max 320) |  |
 | `sams_finaltool` | Final Tool | choice `sams_agentictool` |  |
+| `sams_finalappplatform` | Final App Platform | choice `sams_appplatform` |  |
+| `sams_finaldatastore` | Final Data Store | choice `sams_datastore` |  |
 | `sams_reviewernotes` | Reviewer Notes | text (max 4000) |  |
 | `sams_infoneeded` | Information Needed | text (max 2000) |  |
 | `sams_decisiondate` | Decision Date | date only (YYYY-MM-DD) |  |
@@ -84,7 +91,7 @@ Generated from `scripts/schema_def.py`. Do not edit by hand.
 
 ### sams_capabilities (Agent Capabilities)
 
-`726410000` = Answer questions · `726410001` = Draft or summarize content · `726410002` = Take actions in systems · `726410003` = Run on its own when something happens · `726410004` = Work through multi-step tasks with judgment
+`726410000` = Answer questions · `726410001` = Draft or summarize content · `726410002` = Take actions in systems · `726410003` = Run on its own when something happens · `726410004` = Work through multi-step tasks with judgment · `726410005` = Hand off to a person when needed
 
 ### sams_predictability (Process Predictability)
 
@@ -92,7 +99,7 @@ Generated from `scripts/schema_def.py`. Do not edit by hand.
 
 ### sams_usagechannel (Usage Channel)
 
-`726410000` = Microsoft Teams · `726410001` = Microsoft 365 Copilot · `726410002` = Public website · `726410003` = Our own app or portal · `726410004` = Not sure
+`726410000` = Microsoft Teams · `726410001` = Microsoft 365 Copilot · `726410002` = Public website · `726410003` = Our own app or portal · `726410004` = Not sure · `726410005` = Phone or voice
 
 ### sams_copilotlicence (M365 Copilot Licence)
 
@@ -108,7 +115,7 @@ Generated from `scripts/schema_def.py`. Do not edit by hand.
 
 ### sams_agentictool (Agentic Tool)
 
-`726410000` = Microsoft 365 Copilot · `726410001` = Copilot Cowork · `726410002` = Agent Builder (declarative agent) · `726410003` = Copilot Studio - Standard harness · `726410004` = Copilot Studio - GitHub Copilot harness · `726410005` = Microsoft Foundry · `726410006` = No agent needed - Power Automate / workflow
+`726410000` = Microsoft 365 Copilot · `726410001` = Copilot Cowork · `726410002` = Agent Builder (declarative agent) · `726410003` = Copilot Studio - Standard harness · `726410004` = Copilot Studio - Microsoft Copilot harness · `726410005` = Microsoft Foundry · `726410006` = No agent needed - Power Automate / workflow · `726410007` = Copilot Studio - Customer Conversation harness
 
 ### sams_creditband (Credit Band)
 
@@ -141,3 +148,11 @@ Generated from `scripts/schema_def.py`. Do not edit by hand.
 ### sams_annualvalueband (Annual Value Range)
 
 `726410000` = Under 10,000 · `726410001` = 10,000 to 50,000 · `726410002` = 50,000 to 250,000 · `726410003` = 250,000 to 1 million · `726410004` = Over 1 million · `726410005` = Not sure
+
+### sams_appplatform (App Platform)
+
+`726410000` = Power Apps (canvas, model-driven or code app) · `726410001` = Copilot Studio app (Copilot Managed Runtime) · `726410002` = Power Pages (external users) · `726410003` = No app needed · `726410004` = CoE to define
+
+### sams_datastore (Data Store)
+
+`726410000` = Dataverse · `726410001` = Existing system of record (no new store) · `726410002` = SharePoint list · `726410003` = No data store needed · `726410004` = CoE to define

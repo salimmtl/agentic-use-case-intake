@@ -49,8 +49,13 @@ try {
         throw "Active PAC environment ($activeEnvironmentId) is not the app's environment ($targetEnvironmentId). Run 'pac auth list' and 'pac auth select --index <n>' first."
     }
 
-    pac code push -s $SolutionName
+    $pushOutput = pac code push -s $SolutionName 2>&1 | Out-String
+    Write-Host $pushOutput
     if ($LASTEXITCODE -ne 0) { throw "pac code push failed with exit code $LASTEXITCODE" }
+    # pac can exit 0 after a failed upload (e.g. a network timeout); only continue on its explicit success message.
+    if ($pushOutput -notmatch "pushed successfully") {
+        throw "pac code push did not report success; not publishing. Output:`n$pushOutput"
+    }
 
     # PAC can upload the draft but time out on the publish POST while returning success.
     # Publish explicitly with the same active PAC auth token so the live app matches the pushed draft.

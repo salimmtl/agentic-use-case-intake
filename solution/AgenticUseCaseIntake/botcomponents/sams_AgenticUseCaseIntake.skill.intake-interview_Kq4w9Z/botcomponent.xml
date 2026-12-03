@@ -1,6 +1,6 @@
 <botcomponent schemaname="sams_AgenticUseCaseIntake.skill.intake-interview_Kq4w9Z">
   <componenttype>9</componenttype>
-  <description>Runs the plain-language intake interview for a new agentic use case idea: gets the submitter's email, asks an open question, then only the missing profile and value questions (9 max), and plays back a summary.</description>
+  <description>Runs the plain-language intake interview for a new agentic use case idea: gets the submitter's email, asks an open question, then only the missing questions (10 max), one per message with lettered options A, B, C…, and plays back a summary.</description>
   <iscustomizable>0</iscustomizable>
   <name>intake-interview</name>
   <parentbotid>

@@ -14,7 +14,7 @@
           <cell name="sams_name" width="260" />
           <cell name="sams_status" width="110" />
           <cell name="sams_recommendedtool" width="220" />
-          <cell name="sams_creditband" width="110" />
+          <cell name="sams_recommendedappplatform" width="180" />
         </row>
       </grid>
     </layoutxml>

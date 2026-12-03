@@ -13,5 +13,8 @@ try {
     }
     $pres.Close()
 }
-finally { $app.Quit() }
+finally {
+    # PowerPoint COM attaches to a running instance; never close the user's other open decks.
+    if ($app.Presentations.Count -eq 0) { $app.Quit() }
+}
 Get-ChildItem $OutDir -Filter "slide-*.png" | ForEach-Object { $_.FullName }

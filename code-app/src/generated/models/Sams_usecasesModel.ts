@@ -7,9 +7,10 @@ export const Sams_usecasessams_alternativetool = {
   726410001: 'CopilotCowork',
   726410002: 'AgentBuilder_declarativeagent_',
   726410003: 'CopilotStudio_Standardharness',
-  726410004: 'CopilotStudio_GitHubCopilotharness',
+  726410004: 'CopilotStudio_MicrosoftCopilotharness',
   726410005: 'MicrosoftFoundry',
   726410006: 'Noagentneeded_PowerAutomate_workflow',
+  726410007: 'CopilotStudio_CustomerConversationharness',
 } as const;
 export type Sams_usecasessams_alternativetool = keyof typeof Sams_usecasessams_alternativetool;
 export const Sams_usecasessams_audience = {
@@ -24,6 +25,7 @@ export const Sams_usecasessams_capabilities = {
   726410002: 'Takeactionsinsystems',
   726410003: 'Runonitsownwhensomethinghappens',
   726410004: 'Workthroughmulti_steptaskswithjudgment',
+  726410005: 'Handofftoapersonwhenneeded',
 } as const;
 export type Sams_usecasessams_capabilities = keyof typeof Sams_usecasessams_capabilities;
 export const Sams_usecasessams_complexity = {
@@ -69,16 +71,45 @@ export const Sams_usecasessams_datasources = {
   726410004: 'Noneornotsure',
 } as const;
 export type Sams_usecasessams_datasources = keyof typeof Sams_usecasessams_datasources;
+export const Sams_usecasessams_finalappplatform = {
+  726410000: 'PowerApps_canvas_model_drivenorcodeapp_',
+  726410001: 'CopilotStudioapp_CopilotManagedRuntime_',
+  726410002: 'PowerPages_externalusers_',
+  726410003: 'Noappneeded',
+  726410004: 'CoEtodefine',
+} as const;
+export type Sams_usecasessams_finalappplatform = keyof typeof Sams_usecasessams_finalappplatform;
+export const Sams_usecasessams_finaldatastore = {
+  726410000: 'Dataverse',
+  726410001: 'Existingsystemofrecord_nonewstore_',
+  726410002: 'SharePointlist',
+  726410003: 'Nodatastoreneeded',
+  726410004: 'CoEtodefine',
+} as const;
+export type Sams_usecasessams_finaldatastore = keyof typeof Sams_usecasessams_finaldatastore;
 export const Sams_usecasessams_finaltool = {
   726410000: 'Microsoft365Copilot',
   726410001: 'CopilotCowork',
   726410002: 'AgentBuilder_declarativeagent_',
   726410003: 'CopilotStudio_Standardharness',
-  726410004: 'CopilotStudio_GitHubCopilotharness',
+  726410004: 'CopilotStudio_MicrosoftCopilotharness',
   726410005: 'MicrosoftFoundry',
   726410006: 'Noagentneeded_PowerAutomate_workflow',
+  726410007: 'CopilotStudio_CustomerConversationharness',
 } as const;
 export type Sams_usecasessams_finaltool = keyof typeof Sams_usecasessams_finaltool;
+export const Sams_usecasessams_needsapp = {
+  726410000: 'Yes',
+  726410001: 'No',
+  726410002: 'Notsure',
+} as const;
+export type Sams_usecasessams_needsapp = keyof typeof Sams_usecasessams_needsapp;
+export const Sams_usecasessams_needsnewdatastore = {
+  726410000: 'Yes',
+  726410001: 'No',
+  726410002: 'Notsure',
+} as const;
+export type Sams_usecasessams_needsnewdatastore = keyof typeof Sams_usecasessams_needsnewdatastore;
 export const Sams_usecasessams_predictability = {
   726410000: 'Samestepseverytime',
   726410001: 'Mostlythesame_someexceptions',
@@ -86,14 +117,31 @@ export const Sams_usecasessams_predictability = {
   726410003: 'Notsure',
 } as const;
 export type Sams_usecasessams_predictability = keyof typeof Sams_usecasessams_predictability;
+export const Sams_usecasessams_recommendedappplatform = {
+  726410000: 'PowerApps_canvas_model_drivenorcodeapp_',
+  726410001: 'CopilotStudioapp_CopilotManagedRuntime_',
+  726410002: 'PowerPages_externalusers_',
+  726410003: 'Noappneeded',
+  726410004: 'CoEtodefine',
+} as const;
+export type Sams_usecasessams_recommendedappplatform = keyof typeof Sams_usecasessams_recommendedappplatform;
+export const Sams_usecasessams_recommendeddatastore = {
+  726410000: 'Dataverse',
+  726410001: 'Existingsystemofrecord_nonewstore_',
+  726410002: 'SharePointlist',
+  726410003: 'Nodatastoreneeded',
+  726410004: 'CoEtodefine',
+} as const;
+export type Sams_usecasessams_recommendeddatastore = keyof typeof Sams_usecasessams_recommendeddatastore;
 export const Sams_usecasessams_recommendedtool = {
   726410000: 'Microsoft365Copilot',
   726410001: 'CopilotCowork',
   726410002: 'AgentBuilder_declarativeagent_',
   726410003: 'CopilotStudio_Standardharness',
-  726410004: 'CopilotStudio_GitHubCopilotharness',
+  726410004: 'CopilotStudio_MicrosoftCopilotharness',
   726410005: 'MicrosoftFoundry',
   726410006: 'Noagentneeded_PowerAutomate_workflow',
+  726410007: 'CopilotStudio_CustomerConversationharness',
 } as const;
 export type Sams_usecasessams_recommendedtool = keyof typeof Sams_usecasessams_recommendedtool;
 export const Sams_usecasessams_revenueimpactband = {
@@ -137,6 +185,7 @@ export const Sams_usecasessams_usagechannel = {
   726410002: 'Publicwebsite',
   726410003: 'Ourownapporportal',
   726410004: 'Notsure',
+  726410005: 'Phoneorvoice',
 } as const;
 export type Sams_usecasessams_usagechannel = keyof typeof Sams_usecasessams_usagechannel;
 export const Sams_usecasessams_usagefrequency = {
@@ -207,20 +256,27 @@ export interface Sams_usecasesBase {
   sams_estimatedmonthlycredits?: number;
   sams_examplerequest?: string;
   sams_feasibilityscore?: number;
+  sams_finalappplatform?: Sams_usecasessams_finalappplatform;
+  sams_finaldatastore?: Sams_usecasessams_finaldatastore;
   sams_finaltool?: Sams_usecasessams_finaltool;
   sams_hourssavedpermonth?: number;
   sams_infoneeded?: string;
   sams_name: string;
+  sams_needsapp?: Sams_usecasessams_needsapp;
+  sams_needsnewdatastore?: Sams_usecasessams_needsnewdatastore;
   sams_predictability?: Sams_usecasessams_predictability;
   sams_priorityscore?: number;
   sams_problemstatement?: string;
   sams_rationale?: string;
+  sams_recommendedappplatform?: Sams_usecasessams_recommendedappplatform;
+  sams_recommendeddatastore?: Sams_usecasessams_recommendeddatastore;
   sams_recommendedtool?: Sams_usecasessams_recommendedtool;
   sams_revenueimpactband?: Sams_usecasessams_revenueimpactband;
   sams_reviewedby?: string;
   sams_reviewernotes?: string;
   sams_rubricversion?: string;
   sams_sensitivity?: Sams_usecasessams_sensitivity;
+  sams_solutionshaperationale?: string;
   sams_status?: Sams_usecasessams_status;
   sams_submitteremail: string;
   sams_urgency?: Sams_usecasessams_urgency;
@@ -267,8 +323,14 @@ export interface Sams_usecases extends Sams_usecasesBase {
   sams_datasourcesname?: string;
   sams_documentheavyname?: string;
   sams_estimatedannualvalue_base?: number;
+  sams_finalappplatformname?: string;
+  sams_finaldatastorename?: string;
   sams_finaltoolname?: string;
+  sams_needsappname?: string;
+  sams_needsnewdatastorename?: string;
   sams_predictabilityname?: string;
+  sams_recommendedappplatformname?: string;
+  sams_recommendeddatastorename?: string;
   sams_recommendedtoolname?: string;
   sams_revenueimpactbandname?: string;
   sams_sensitivityname?: string;

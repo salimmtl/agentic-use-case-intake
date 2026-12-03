@@ -1,6 +1,6 @@
 # Value estimation rubric
 
-Rubric version: **2026.11-v2**. Use it in the assessment to estimate the **annual value** of an agentic use
+Rubric version: **2026.12-v3**. Use it in the assessment to estimate the **annual value** of an agentic use
 case and to set the **value score**. Amounts are in the environment's base currency.
 
 Estimates are **indicative planning figures, not a business case**. Always say so. The CoE validates

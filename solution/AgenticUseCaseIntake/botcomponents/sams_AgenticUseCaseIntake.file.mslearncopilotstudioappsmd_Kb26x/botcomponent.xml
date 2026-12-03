@@ -1,0 +1,12 @@
+<botcomponent schemaname="sams_AgenticUseCaseIntake.file.mslearncopilotstudioappsmd_Kb26x">
+  <componenttype>14</componenttype>
+  <description>This knowledge source searches information contained in mslearn-copilot-studio-apps.md</description>
+  <filedata mimetype="application/octet-stream">mslearn-copilot-studio-apps.md</filedata>
+  <iscustomizable>0</iscustomizable>
+  <name>mslearn-copilot-studio-apps.md</name>
+  <parentbotid>
+    <schemaname>sams_AgenticUseCaseIntake</schemaname>
+  </parentbotid>
+  <statecode>0</statecode>
+  <statuscode>1</statuscode>
+</botcomponent>

@@ -7,26 +7,26 @@
     <FormActivationState>1</FormActivationState>
     <form>
       <tabs>
-        <tab name="General" id="{6CEC5046-4A61-463C-9A50-056A77A30323}" expanded="true" showlabel="true">
+        <tab name="General" id="{6082E089-34E3-48C1-BC1A-BB3BE4CDB066}" expanded="true" showlabel="true">
           <labels>
             <label description="General" languagecode="1033" />
           </labels>
           <columns>
             <column width="100%">
               <sections>
-                <section name="Target system" id="{5FF1DAC7-50CB-4A06-8D65-61F746D5123C}" showlabel="true" showbar="false" columns="11">
+                <section name="Target system" id="{F98107FC-39B2-4A15-941A-4B9834020491}" showlabel="true" showbar="false" columns="11">
                   <labels>
                     <label description="Target system" languagecode="1033" />
                   </labels>
                   <rows>
                     <row>
-                      <cell id="{34636006-9E36-488B-B138-C5EAB9B25EF5}" showlabel="true">
+                      <cell id="{66827CFB-B984-4E16-928C-10269AF93CF0}" showlabel="true">
                         <labels>
                           <label description="System Name" languagecode="1033" />
                         </labels>
                         <control id="sams_name" classid="{4273EDBD-AC1D-40d3-9FB2-095C621B552D}" datafieldname="sams_name" disabled="false" />
                       </cell>
-                      <cell id="{D223F492-08B8-4592-848B-8E3451F9D906}" showlabel="true">
+                      <cell id="{C41FD94A-D8B8-4315-9475-F35DCF2FAC92}" showlabel="true">
                         <labels>
                           <label description="Use Case" languagecode="1033" />
                         </labels>
@@ -34,13 +34,13 @@
                       </cell>
                     </row>
                     <row>
-                      <cell id="{0847A0C6-7773-4745-8D57-8055D7A039B6}" showlabel="true">
+                      <cell id="{4E3D7552-E45B-4DF0-BF12-35F38461E1DF}" showlabel="true">
                         <labels>
                           <label description="System Type" languagecode="1033" />
                         </labels>
                         <control id="sams_systemtype" classid="{3EF39988-22BB-4f0b-BBBE-64B5A3748AEE}" datafieldname="sams_systemtype" disabled="false" />
                       </cell>
-                      <cell id="{F050E848-FA28-4F03-A3A9-C299BDE40428}" showlabel="true">
+                      <cell id="{EB546D16-4D32-4F59-B4C2-3FE3D9F60D8D}" showlabel="true">
                         <labels>
                           <label description="Access" languagecode="1033" />
                         </labels>
@@ -48,13 +48,13 @@
                       </cell>
                     </row>
                     <row>
-                      <cell id="{53059C6A-CEA2-48C2-B2B5-AEA5EBA34865}" showlabel="true">
+                      <cell id="{AA2568C5-450F-455E-A09B-EA50B6080779}" showlabel="true">
                         <labels>
                           <label description="Known Connector" languagecode="1033" />
                         </labels>
                         <control id="sams_connectoravailable" classid="{3EF39988-22BB-4f0b-BBBE-64B5A3748AEE}" datafieldname="sams_connectoravailable" disabled="false" />
                       </cell>
-                      <cell id="{08B58D1E-B650-480D-B4A6-6A5AF16B300E}" showlabel="false">
+                      <cell id="{2434934E-E045-47EE-A7CB-F972199303BC}" showlabel="false">
                         <labels>
                           <label description="" languagecode="1033" />
                         </labels>
@@ -67,7 +67,7 @@
           </columns>
         </tab>
       </tabs>
-      <footer id="{C32AF3FF-7887-442E-BBA4-1589F9E316A1}" celllabelposition="Top" columns="111" labelwidth="115" celllabelalignment="Left">
+      <footer id="{D1B7B6E2-266E-4E51-8EE8-F754510EAD8E}" celllabelposition="Top" columns="111" labelwidth="115" celllabelalignment="Left">
         <rows />
       </footer>
     </form>
