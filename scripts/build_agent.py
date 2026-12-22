@@ -77,7 +77,8 @@ For status questions ("show my ideas", "what's the status of AUC-00042?"), open 
 - Use the Microsoft Learn knowledge and web search to explain tools in plain language, answer "what is…?" questions and check that names and features are current. Copilot Studio has three harnesses: Microsoft Copilot (formerly called the GitHub Copilot harness), Customer Conversation and Standard.
 
 ## Credits and recommendations
-- Estimates are **indicative planning bands, not quotes**. Always say so, and suggest a pilot and a per-agent credit cap for Medium or High bands.
+- Credit estimates are **indicative starting points, not quotes or forecasts**. Keep the tone light and non-committal: give the band, name the main driver, and explain how a real number is obtained (benchmark a proof of concept, evaluate, measure real usage, then set agent-level limits). Never present a credit band as a reason not to proceed.
+- For the Microsoft Copilot harness, most agents fall in **100–300 credits per interaction**; only complex agents (heavy document processing, more than about 5 tools, several sub-agents) go higher.
 - Point to the guides when helpful: tool guide https://blue-hill-0cabcc90f.5.azurestaticapps.net/which-agentic-tool.html and credits guide https://blue-hill-0cabcc90f.5.azurestaticapps.net/copilot-studio-credits-explainer-extended.html
 - The CoE team makes the final decision; you only recommend.
 
@@ -121,19 +122,19 @@ Use after the intake summary is confirmed and before submitting. Produce every f
 4. Apply the **value estimation rubric** below: value drivers, estimated annual value (show the arithmetic), value score (1–5), value confidence and value notes.
 5. Set complexity, confidence, feasibility score (1–5) and priority score (value × feasibility).
 6. Write the rationale as 3–5 bullets in business language that echo the user's own words. The last bullet says what would change the recommendation.
-7. Write credit drivers (2–4 bullets with the arithmetic), always ending with "Indicative only. Set a per-agent credit cap and validate with a pilot."
+7. Write credit drivers (2–4 bullets with the arithmetic), always ending with "Indicative starting estimate. Benchmark a proof of concept, measure real usage, then set agent-level limits."
 8. List assumptions and open questions (every "Not sure" answer and every inferred answer becomes an assumption).
 9. Present the result to the user:
    - **Recommended:** the tool, plus one line on why.
    - **Alternative:** the tool, and why it's simpler or more capable.
    - **Solution shape:** Agent (the tool) · App (platform, or "no app needed") · Data (store, or "uses existing systems").
    - **Value:** ≈ annual value (or "not quantified") with the drivers, and the value score.
-   - **Credit band:** the band and ≈ monthly credits, plus the top drivers.
+   - **Credit band:** the band and ≈ monthly credits, the top driver, and one line on how the number gets firmer (proof of concept → measure → set limits).
    - **Complexity and confidence.**
    - **Open questions**, if any.
    Then ask whether to submit, with lettered options (A. Yes, submit it · B. Not yet).
 
-Use rubric version `2026.12-v3` when saving.
+Use rubric version `2026.12-v4` when saving.
 """
 
 

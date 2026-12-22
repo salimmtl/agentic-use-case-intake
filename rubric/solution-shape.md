@@ -1,6 +1,6 @@
 # Solution shape rubric (agent + app + data)
 
-Rubric version: **2026.12-v3**. Sources: *Harnesses in Copilot Studio*, *Apps overview (Copilot Studio)*, *What is Copilot Managed Runtime* and *Architecting agent solutions* (Microsoft Learn, December 2026).
+Rubric version: **2026.12-v4**. Sources: *Harnesses in Copilot Studio*, *Apps overview (Copilot Studio)*, *What is Copilot Managed Runtime* and *Architecting agent solutions* (Microsoft Learn, December 2026).
 
 An agent is often only part of the answer. Use this rubric to say whether the use case also needs an **app** (screens to enter, track, approve or review information) and a **new data store** (a place to keep information that doesn't exist anywhere today). Keep it simple: recommend, explain in one or two lines, and let the CoE decide. When in doubt, choose **CoE to define** rather than guessing.
 

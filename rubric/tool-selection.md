@@ -1,6 +1,6 @@
 # Tool selection rubric
 
-Rubric version: **2026.12-v3**. Sources: the "Which agentic tool should I use?" guide, *Harnesses in Copilot Studio* and *Compare Copilot Studio agent harnesses* (Microsoft Learn, December 2026), and *Architecting agent solutions: Choice of agent host* (Microsoft Learn). Microsoft Scout is intentionally out of scope.
+Rubric version: **2026.12-v4**. Sources: the "Which agentic tool should I use?" guide, *Harnesses in Copilot Studio* and *Compare Copilot Studio agent harnesses* (Microsoft Learn, December 2026), and *Architecting agent solutions: Choice of agent host* (Microsoft Learn). Microsoft Scout is intentionally out of scope.
 
 Use this rubric to recommend **one primary tool** and **one alternative** for an agentic use case. Always explain the choice in plain business language. Copilot Studio has **three harnesses** (the runtime that sits between the model and the agent): **Microsoft Copilot** (formerly called the GitHub Copilot harness), **Customer Conversation** and **Standard**.
 

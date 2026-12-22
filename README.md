@@ -59,10 +59,25 @@ adapt it to the tools, value rules and processes your organization uses.
      and compliance, customer and employee experience) into an **estimated annual value**: hours
      saved × 12 × a blended hourly cost, plus the midpoints of any rough savings or revenue ranges.
      That gives a value score from 1 to 5.
-   - **Credit estimation** gives users × conversations × credits per conversation, adjusts for
+   - **Credit estimation** gives users × interactions × credits per interaction, adjusts for
      Microsoft 365 Copilot licences, and maps the result to a band: **Included · Low · Medium · High**.
+     Microsoft Copilot harness agents are planned at **100–300 credits per interaction**; only complex
+     agents (heavy document processing, more than about 5 tools, several sub-agents) go higher.
 
    It also scores complexity, confidence and feasibility. **Priority = value score × feasibility score.**
+
+   **How we estimate agent cost.** A credit band is a starting, order-of-magnitude view to compare
+   ideas, not a forecast. Consumption depends on four variables: the **model**, the **context**
+   retrieved, the **tools** called and the **runtime** that orchestrates the work. A reliable number
+   comes from four steps:
+   1. **Benchmark**: build a proof of concept with representative data, real tools and real prompts.
+   2. **Evaluate**: run tests and evaluations; a different model or more efficient skills can change
+      consumption a lot.
+   3. **Predict**: read real usage in the Copilot Studio Preview, Evaluate or Monitor tabs and the admin
+      center reports, then scale it with the Copilot Credits estimator.
+   4. **Bound it**: allocate credits per environment, set agent-level limits with stop-usage and overage
+      alerts in the Power Platform or Microsoft 365 admin center, and use Azure budgets and alerts for
+      pay-as-you-go.
 3. **Submit**: once the user confirms, the agent saves the use case and its target systems to Dataverse
    through the **Dataverse MCP server**. It follows a Dataverse **business skill** that defines exactly
    how to write the records, then replies with an ID such as `AUC-01042`.

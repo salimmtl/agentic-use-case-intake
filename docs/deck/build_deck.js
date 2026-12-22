@@ -156,7 +156,7 @@ async function main() {
     const stats = [
       ["Copilot Studio", "Recommended solution", "Microsoft Copilot harness agent, a Power App for approvals; invoices stay in SAP", C.accent],
       ["≈ 72K", "Estimated annual value", "120 h × 12 × 50 blended hourly cost; validated by the CoE", C.green],
-      ["Medium", "Copilot Credit band", "25 users × 20 runs × 400 credits ≈ 200K credits per month", C.amber],
+      ["Medium", "Copilot Credit band", "25 users × 20 runs × ≈300 credits ≈ 150K per month; a starting estimate", C.amber],
     ];
     stats.forEach((st, i) => {
       const x = 0.5 + i * 3.08, y = 1.55, w = 2.84, h = 2.05;
@@ -169,8 +169,9 @@ async function main() {
     s.addText([
       { text: "Value drivers captured: ", options: { bold: true, color: C.navy } },
       { text: "time · cost · revenue · risk and compliance · customer and employee experience.", options: { color: C.ink, breakLine: true } },
-      { text: "Priority = value score × feasibility score. All figures are indicative planning estimates.", options: { color: C.muted, italic: true } },
-    ], { x: 0.5, y: 3.9, w: 9, h: 0.75, fontFace: BODY, fontSize: 12, valign: "top", margin: 0, paraSpaceAfter: 4 });
+      { text: "Priority = value score × feasibility score.", options: { color: C.ink, breakLine: true } },
+      { text: "Credit bands are starting estimates: benchmark a proof of concept, measure, then set limits.", options: { color: C.muted, italic: true } },
+    ], { x: 0.5, y: 3.85, w: 9, h: 1.05, fontFace: BODY, fontSize: 12, valign: "top", margin: 0, paraSpaceAfter: 4 });
     footer(s, 6);
   }
 
