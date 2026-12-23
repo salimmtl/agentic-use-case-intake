@@ -7,7 +7,7 @@ content: |
   <!-- bic:source=blank -->
   # Intake interview guide
 
-  Rubric version: **2026.12-v3**. This file is the source for the agent's `intake-interview` skill.
+  Rubric version: **2026.12-v4**. This file is the source for the agent's `intake-interview` skill.
 
   ## Goal
   Capture enough about an agentic use case idea to recommend a tool, the solution shape (agent, app, data), a credit band and its value, in **about 5 minutes** and with **10 questions at most** after the opening question. Assume the person isn't technical.
